@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أبو عواني - منصة الخدمات المحلية</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #0f1714;
+      --card: #16241f;
+      --primary: #0f5c4c;
+      --gold: #e5a922;
+      --text: #f3f6f4;
+      --muted: #9fb0a8;
+      --border: #274037;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    header {
+      background: var(--primary);
+      padding: 14px 16px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.15rem; }
+    .brand small { color: #d9ece6; display: block; font-size: 0.78rem; }
+    .container { max-width: 720px; margin: 16px auto; padding: 0 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+    input, select { background: #0d1512; color: var(--text); }
+    button {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    button.gold { background: var(--gold); color: #111; }
+    button.danger { background: #7f1d1d; color: #fff; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .row > * { flex: 1 1 140px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(229, 169, 34, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(229, 169, 34, 0.4);
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #101b17;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px;
+      z-index: 20;
+    }
+    .bottom-nav button {
+      margin: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 8px 4px;
+    }
+    .bottom-nav button.active {
+      color: var(--gold);
+      background: rgba(229, 169, 34, 0.12);
+    }
+    .hidden { display: none; }
+    .msg { color: var(--gold); font-size: 0.88rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-label="أبو عواني">
+        <rect width="64" height="64" rx="16" fill="#0b3f34"/>
+        <circle cx="32" cy="32" r="20" fill="none" stroke="#e5a922" stroke-width="3"/>
+        <path d="M20 38h24l-3-12H23l-3 12zm6-12a6 6 0 0 1 12 0" fill="#e5a922"/>
+      </svg>
+      <div>
+        <h1>أبو عواني</h1>
+        <small id="roleLabel">منصة الخدمات المحلية</small>
+      </div>
+    </div>
+    <span class="badge" id="statusBadge">غير متصل</span>
+  </header>
+
+  <main class="container">
+    <!-- شاشة الدخول والتسجيل: إيميل ورمز فقط بدون رقم هاتف -->
+    <section id="authView" class="card">
+      <h2>تسجيل الدخول / إنشاء حساب</h2>
+      <p style="color:var(--muted);margin:4px 0 10px">الدخول بالبريد الإلكتروني وكلمة المرور فقط.</p>
+      <input id="emailInput" type="email" placeholder="البريد الإلكتروني" required />
+      <input id="passwordInput" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)" required />
+      <select id="roleSelect">
+        <option value="customer">زبون</option>
+        <option value="merchant">صاحب محل أو خدمة</option>
+        <option value="driver">سائق تكسي وتوصيل</option>
+      </select>
+      <div class="row">
+        <button id="loginBtn" type="button">دخول</button>
+        <button id="signupBtn" class="gold" type="button">إنشاء حساب</button>
+      </div>
+      <div id="authMsg" class="msg"></div>
+    </section>
+
+    <!-- تبويب المحلات -->
+    <section id="tab-shops" class="hidden">
+      <div class="card">
+        <input id="searchInput" type="search" placeholder="ابحث عن محل أو خدمة..." />
+        <select id="categoryFilter">
+          <option value="all">كل الأقسام</option>
+          <option value="سوبرماركت">سوبرماركت</option>
+          <option value="مخبز">مخبز</option>
+          <option value="صيدلية">صيدلية</option>
+          <option value="مطعم">مطعم</option>
+        </select>
+      </div>
+      <div id="shopsList"></div>
+    </section>
+
+    <!-- تبويب التكسي -->
+    <section id="tab-taxi" class="card hidden">
+      <h2>طلب تكسي أو توصيل محلي</h2>
+      <input id="pickupInput" placeholder="نقطة الانطلاق (أقرب نقطة دالة)" />
+      <input id="dropoffInput" placeholder="نقطة الوصول" />
+      <button id="taxiBtn" class="gold" type="button">إرسال طلب التكسي</button>
+      <div id="taxiMsg" class="msg"></div>
+    </section>
+
+    <!-- تبويب الطلبات -->
+    <section id="tab-orders" class="hidden">
+      <div id="ordersList"></div>
+    </section>
+
+    <!-- تبويب محلي (إدارة المحل / المنتجات) -->
+    <section id="tab-local" class="card hidden">
+      <h2>إدارة المحل والمنتجات</h2>
+      <input id="shopNameInput" placeholder="اسم المحل (مثال: محل المرتضى)" />
+      <input id="shopLandmarkInput" placeholder="أقرب نقطة دالة" />
+      <button id="saveShopBtn" type="button">حفظ بيانات المحل</button>
+      <hr style="border-color:var(--border);margin:14px 0" />
+      <input id="prodNameInput" placeholder="اسم المنتج" />
+      <input id="prodPriceInput" type="number" placeholder="السعر (د.ع)" />
+      <button id="addProdBtn" class="gold" type="button">إضافة منتج</button>
+      <div id="localMsg" class="msg"></div>
+    </section>
+
+    <!-- تبويب حسابي (زر الخروج هنا) -->
+    <section id="tab-account" class="card hidden">
+      <h2>حسابي</h2>
+      <p id="accountInfo" style="color:var(--muted)"></p>
+      <button id="logoutBtn" class="danger" type="button">خروج</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active" data-tab="shops">المحلات</button>
+    <button data-tab="taxi">تكسي</button>
+    <button data-tab="orders">الطلبات</button>
+    <button data-tab="local">محلي</button>
+    <button data-tab="account">حسابي</button>
+  </nav>
+
+  <script>
+    // ضع بيانات مشروعك من Supabase -> Project Settings -> API
+    const SUPABASE_URL = "PUT_YOUR_SUPABASE_URL_HERE";
+    const SUPABASE_ANON_KEY = "PUT_YOUR_SUPABASE_ANON_KEY_HERE";
+
+    const sb = (SUPABASE_URL.startsWith("http"))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    const demoShops = [
+      { name: "محل المرتضى", category: "سوبرماركت", landmark: "مجاور حسينية محمد باقر الصدر", open: true },
+      {
