@@ -10,38 +10,72 @@
     :root {
       --bg: #0f1714;
       --card: #16241f;
+      --card-2: #111c18;
       --primary: #0f5c4c;
       --gold: #e5a922;
       --text: #f3f6f4;
       --muted: #9fb0a8;
       --border: #274037;
+      --danger: #991b1b;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 30px; }
+
     header {
       background: var(--primary);
-      padding: 14px 16px;
+      padding: 12px 16px;
       border-bottom: 4px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 40;
     }
     .brand h1 { margin: 0; font-size: 1.15rem; }
     .brand small { color: #d9ece6; display: block; font-size: 0.78rem; }
     .status {
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       border: 1px solid rgba(255,255,255,0.2);
       background: rgba(0,0,0,0.25);
     }
     .status.ok { background: #15803d; color: #fff; }
     .status.err { background: #a16207; color: #fff; }
-    .container { max-width: 720px; margin: 16px auto; padding: 0 14px; }
+
+    /* شريط الأيقونات العلوي */
+    .top-nav {
+      position: sticky;
+      top: 64px;
+      background: #101b17;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 8px 6px;
+      z-index: 30;
+    }
+    .top-nav button {
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 8px 2px;
+      margin: 0;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .top-nav button .ico { font-size: 1.2rem; line-height: 1; }
+    .top-nav button.active { background: var(--gold); color: #111; font-weight: 800; }
+
+    .container { max-width: 720px; margin: 14px auto; padding: 0 14px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -49,51 +83,119 @@
       padding: 16px;
       margin-bottom: 14px;
     }
-    label { display: block; margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
-    input, select, button {
+    h2 { margin: 0 0 8px; font-size: 1.1rem; }
+    h3 { margin: 0 0 8px; font-size: 0.98rem; color: var(--gold); }
+    p.sub { color: var(--muted); margin: 0 0 12px; font-size: 0.88rem; }
+
+    label { display: block; margin-top: 10px; font-size: 0.88rem; color: var(--muted); }
+    input, select, button, textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       margin-top: 6px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
-    input, select { background: #0d1512; color: var(--text); }
+    input, select, textarea { background: #0d1512; color: var(--text); }
     button { background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; border: none; }
     button.gold { background: var(--gold); color: #111; }
     button.secondary { background: #22352e; color: var(--text); }
-    button.danger { background: #991b1b; color: #fff; }
+    button.danger { background: var(--danger); color: #fff; }
+    button.sm { padding: 7px 10px; font-size: 0.84rem; margin-top: 6px; }
+
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .row > * { flex: 1 1 140px; }
+    .row > * { flex: 1 1 130px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .cat-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 6px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .cat-btn .big { font-size: 1.5rem; }
+    .cat-btn.active { border-color: var(--gold); background: rgba(229,169,34,0.14); color: var(--gold); }
+
+    .item-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .item-info { flex: 1; }
+    .item-title { font-weight: 700; font-size: 0.95rem; }
+    .item-meta { color: var(--muted); font-size: 0.8rem; margin-top: 3px; }
+    .item-price { color: var(--gold); font-weight: 800; font-size: 0.88rem; margin-top: 4px; }
+
     .msg {
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 10px 12px;
       border-radius: 10px;
       background: #0d1512;
       border: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.5;
       white-space: pre-wrap;
     }
-    .bottom-nav {
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(229,169,34,0.18);
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .badge.green { background: rgba(21,128,61,0.28); color: #86efac; }
+    .cart-bar {
+      background: #0f5c4c;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .toast {
       position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #101b17;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px;
-      z-index: 20;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #111;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      z-index: 99;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
     }
-    .bottom-nav button {
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.8rem;
-      padding: 8px 4px;
-      margin: 0;
-      border-radius: 8px;
-    }
-    .bottom-nav button.active { background: var(--gold); color: #111; }
   </style>
 </head>
 <body>
@@ -105,11 +207,35 @@
     <div id="connBadge" class="status err">غير متصل</div>
   </header>
 
+  <!-- شريط الأيقونات بالأعلى -->
+  <nav id="topNav" class="top-nav hidden">
+    <button class="active" data-tab="tab-shops" type="button">
+      <span class="ico">🏪</span>
+      <span>المحلات</span>
+    </button>
+    <button data-tab="tab-taxi" type="button">
+      <span class="ico">🚕</span>
+      <span>تكسي</span>
+    </button>
+    <button data-tab="tab-orders" type="button">
+      <span class="ico">📦</span>
+      <span>الطلبات</span>
+    </button>
+    <button data-tab="tab-local" type="button">
+      <span class="ico">🛠️</span>
+      <span>محلي</span>
+    </button>
+    <button data-tab="tab-account" type="button">
+      <span class="ico">👤</span>
+      <span>حسابي</span>
+    </button>
+  </nav>
+
   <main class="container">
     <!-- واجهة تسجيل الدخول -->
     <section id="tab-home" class="card">
       <h2>تسجيل الدخول / إنشاء حساب</h2>
-      <p style="color:var(--muted); margin-top:0;">الدخول بالبريد الإلكتروني وكلمة المرور فقط.</p>
+      <p class="sub">الدخول بالبريد الإلكتروني وكلمة المرور فقط.</p>
 
       <label for="email">البريد الإلكتروني</label>
       <input id="email" type="email" placeholder="example@gmail.com" autocomplete="email" />
@@ -138,43 +264,87 @@
       <div id="statusBox" class="msg">جاري فحص الاتصال بـ Supabase...</div>
     </section>
 
-    <!-- أقسام التطبيق بعد الدخول -->
+    <!-- 1. قسم المحلات -->
     <section id="tab-shops" class="card hidden">
-      <h2>المحلات</h2>
-      <p style="color:var(--muted);">سيتم عرض المحلات المتاحة بعد تفعيل الاتصال والجداول.</p>
+      <h2>المحلات والتسوق</h2>
+      <p class="sub">اختر القسم، أضف للسلة، وثبّت طلبك مباشرة.</p>
+
+      <input id="shopSearch" type="search" placeholder="ابحث عن محل أو منتج..." />
+
+      <div class="grid-3" id="catGrid">
+        <button class="cat-btn active" data-cat="الكل" type="button"><span class="big">🛍️</span><span>الكل</span></button>
+        <button class="cat-btn" data-cat="مطاعم" type="button"><span class="big">🍔</span><span>مطاعم</span></button>
+        <button class="cat-btn" data-cat="أسواق" type="button"><span class="big">🛒</span><span>أسواق</span></button>
+        <button class="cat-btn" data-cat="صيدليات" type="button"><span class="big">💊</span><span>صيدليات</span></button>
+        <button class="cat-btn" data-cat="مخابز" type="button"><span class="big">🥖</span><span>مخابز</span></button>
+        <button class="cat-btn" data-cat="ماء وغاز" type="button"><span class="big">🛢️</span><span>ماء وغاز</span></button>
+      </div>
+
+      <div id="cartBar" class="cart-bar hidden">
+        <div>
+          <div style="font-weight:800;" id="cartSummary">السلة: 0 منتجات</div>
+          <div style="font-size:0.8rem; color:#d9ece6;" id="cartTotal">المجموع: 0 د.ع</div>
+        </div>
+        <button id="btnCheckout" class="gold sm" style="width:auto; padding:9px 14px; margin:0;" type="button">تثبيت الطلب</button>
+      </div>
+
+      <div id="shopsList"></div>
     </section>
 
+    <!-- 2. قسم التكسي -->
     <section id="tab-taxi" class="card hidden">
-      <h2>تكسي</h2>
-      <p style="color:var(--muted);">خدمة النقل المحلي.</p>
+      <h2>طلب تكسي</h2>
+      <p class="sub">احجز سائقاً قريباً من موقعك بسرعة.</p>
+
+      <label for="taxiFrom">نقطة الانطلاق</label>
+      <input id="taxiFrom" type="text" placeholder="مثال: حي الحسين - قرب الجسر" />
+
+      <label for="taxiTo">الوجهة</label>
+      <input id="taxiTo" type="text" placeholder="مثال: مركز المدينة / المستشفى" />
+
+      <label for="taxiType">نوع السيارة</label>
+      <select id="taxiType">
+        <option value="عادي|4000">تكسي عادي (تقديري: 4,000 د.ع)</option>
+        <option value="مكيف حديث|6000">سيارة مكيفة حديثة (تقديري: 6,000 د.ع)</option>
+        <option value="عائلي|8000">سيارة عائلية 7 ركاب (تقديري: 8,000 د.ع)</option>
+      </select>
+
+      <label for="taxiNote">ملاحظة للسائق (اختياري)</label>
+      <input id="taxiNote" type="text" placeholder="رقم هاتف أو علامة دالة" />
+
+      <button id="btnOrderTaxi" class="gold" style="margin-top:14px;" type="button">🚕 طلب تكسي الآن</button>
     </section>
 
+    <!-- 3. قسم الطلبات -->
     <section id="tab-orders" class="card hidden">
-      <h2>الطلبات</h2>
-      <p style="color:var(--muted);">سجل طلباتك الحالية والسابقة.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h2>طلباتي</h2>
+        <button id="btnClearOrders" class="secondary sm" style="width:auto; margin:0;" type="button">مسح السجل</button>
+      </div>
+      <p class="sub">جميع طلبات المحلات والتكسي والصيانة المسجلة.</p>
+      <div id="ordersList"></div>
     </section>
 
+    <!-- 4. قسم محلي (الخدمات والصيانة) -->
     <section id="tab-local" class="card hidden">
-      <h2>محلي</h2>
-      <p style="color:var(--muted);">الخدمات المحلية المتوفرة في منطقتك.</p>
+      <h2>الخدمات المحلية والصيانة</h2>
+      <p class="sub">اطلب فني صيانة أو خدمة منزلية لباب بيتك.</p>
+
+      <div class="grid-2" id="servicesGrid"></div>
     </section>
 
+    <!-- 5. قسم حسابي -->
     <section id="tab-account" class="card hidden">
       <h2>حسابي</h2>
       <div id="accountInfo" class="msg">لم يتم تسجيل الدخول بعد.</div>
+      <div class="msg" id="accountStats">عدد الطلبات المسجلة: 0</div>
       <div style="margin-top:14px;">
         <button id="btnSignOut" class="danger" type="button">تسجيل خروج</button>
       </div>
     </section>
   </main>
 
-  <nav id="bottomNav" class="bottom-nav hidden">
-    <button class="active" data-tab="tab-shops">المحلات</button>
-    <button data-tab="tab-taxi">تكسي</button>
-    <button data-tab="tab-orders">الطلبات</button>
-    <button data-tab="tab-local">محلي</button>
-    <button data-tab="tab-account">حسابي</button>
-  </nav>
+  <div id="toast" class="toast hidden"></div>
 
   <script>
     const SUPABASE_URL = "https://mipmemqnmiosvmbxnxhv.supabase.co";
@@ -183,11 +353,50 @@
     const badge = document.getElementById("connBadge");
     const box = document.getElementById("statusBox");
     const accountInfo = document.getElementById("accountInfo");
-    const bottomNav = document.getElementById("bottomNav");
+    const accountStats = document.getElementById("accountStats");
+    const topNav = document.getElementById("topNav");
     const tabHome = document.getElementById("tab-home");
     const btnSignOut = document.getElementById("btnSignOut");
+    const toastEl = document.getElementById("toast");
 
     let sb = null;
+    let activeCat = "الكل";
+    let cart = [];
+    let orders = JSON.parse(localStorage.getItem("abo_awani_orders") || "[]");
+
+    // بيانات المحلات والخدمات
+    const CATALOG = [
+      { id: 1, cat: "مطاعم", title: "مشويات أبو عواني", desc: "كباب، تكة، معلاك، دجاج شوي", price: 12000, eta: "30 د" },
+      { id: 2, cat: "مطاعم", title: "فلافل وشاورما الدار", desc: "وجبة شاورما دجاج + مقبلات", price: 4500, eta: "20 د" },
+      { id: 3, cat: "أسواق", title: "سوق البركة المركزي", desc: "سلة مواد غذائية يومية", price: 15000, eta: "25 د" },
+      { id: 4, cat: "أسواق", title: "خضار وفواكه طازجة", desc: "خضروات وفواكه مشكلة (3 كغم)", price: 6000, eta: "20 د" },
+      { id: 5, cat: "صيدليات", title: "صيدلية الشفاء", desc: "مسكنات ومستلزمات طبية عامة", price: 3500, eta: "15 د" },
+      { id: 6, cat: "مخابز", title: "فرن النور الحجري", desc: "صمون حار + خبز تنور (10 قطع)", price: 2000, eta: "15 د" },
+      { id: 7, cat: "ماء وغاز", title: "قنينة غاز منزلية", desc: "تبديل وتوصيل لباب البيت", price: 5000, eta: "25 د" },
+      { id: 8, cat: "ماء وغاز", title: "ماء شرب (كارتون 24 قنينة)", desc: "توصيل سريع للمنازل والمحلات", price: 3000, eta: "20 د" }
+    ];
+
+    const LOCAL_SERVICES = [
+      { ico: "⚡", title: "كهربائي منازل", desc: "تأسيس وصيانة أعطال", price: "10,000 د.ع فما فوق" },
+      { ico: "🚰", title: "سباك (تأسيسات صحية)", desc: "كشف تسريب وتصليح خلاطات", price: "12,000 د.ع فما فوق" },
+      { ico: "❄️", title: "فني تكييف وسبالت", desc: "تنظيف وشحن غاز وصيانة", price: "15,000 د.ع فما فوق" },
+      { ico: "🧹", title: "خدمات تنظيف", desc: "تنظيف منازل ومكاتب", price: "25,000 د.ع" },
+      { ico: "🪚", title: "نجار وأثاث", desc: "تصليح أبواب وخزائن", price: "10,000 د.ع فما فوق" },
+      { ico: "🔧", title: "حداد وصيانة عامة", desc: "لحام وأعمال حديد", price: "15,000 د.ع فما فوق" }
+    ];
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => toastEl.classList.add("hidden"), 2500);
+    }
+
+    function saveOrders() {
+      localStorage.setItem("abo_awani_orders", JSON.stringify(orders));
+      renderOrders();
+      accountStats.textContent = "عدد الطلبات المسجلة: " + orders.length;
+    }
 
     function setConnected(ok, message) {
       badge.textContent = ok ? "متصل" : "غير متصل";
@@ -200,32 +409,191 @@
       const targetSec = document.getElementById(tabId);
       if (targetSec) targetSec.classList.remove("hidden");
 
-      document.querySelectorAll(".bottom-nav button").forEach((b) => {
+      document.querySelectorAll(".top-nav button").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === tabId);
       });
     }
 
     function updateUserUI(user) {
       if (user) {
-        // مسجل دخول: إخفاء واجهة الدخول وإظهار التطبيق والشريط السفلي
         tabHome.classList.add("hidden");
-        bottomNav.classList.remove("hidden");
+        topNav.classList.remove("hidden");
         accountInfo.textContent = "البريد: " + user.email + "\nالمعرف: " + user.id;
+        accountStats.textContent = "عدد الطلبات المسجلة: " + orders.length;
 
-        // إذا كانت الشاشة الحالية هي شاشة الدخول، انتقل تلقائياً لتبويب المحلات
         const anyAppTabVisible = Array.from(document.querySelectorAll("main section"))
           .some((sec) => sec.id !== "tab-home" && !sec.classList.contains("hidden"));
         if (!anyAppTabVisible) {
           openTab("tab-shops");
         }
       } else {
-        // غير مسجل دخول: إظهار واجهة الدخول وإخفاء كل تبويبات التطبيق والشريط السفلي
         document.querySelectorAll("main section").forEach((sec) => sec.classList.add("hidden"));
         tabHome.classList.remove("hidden");
-        bottomNav.classList.add("hidden");
+        topNav.classList.add("hidden");
         accountInfo.textContent = "لم يتم تسجيل الدخول بعد.";
       }
     }
+
+    function renderShops() {
+      const q = document.getElementById("shopSearch").value.trim().toLowerCase();
+      const filtered = CATALOG.filter((item) => {
+        const matchCat = activeCat === "الكل" || item.cat === activeCat;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.includes(q);
+        return matchCat && matchQ;
+      });
+
+      const list = document.getElementById("shopsList");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="msg">لا توجد نتائج مطابقة للبحث.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((item) => `
+        <div class="item-card">
+          <div class="item-info">
+            <span class="badge">${item.cat} • ${item.eta}</span>
+            <div class="item-title">${item.title}</div>
+            <div class="item-meta">${item.desc}</div>
+            <div class="item-price">${item.price.toLocaleString()} د.ع</div>
+          </div>
+          <button class="gold sm" style="width:auto; padding:9px 14px;" onclick="addToCart(${item.id})" type="button">+ أضف</button>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = CATALOG.find((x) => x.id === id);
+      if (!item) return;
+      cart.push(item);
+      updateCartBar();
+      showToast("تمت إضافة: " + item.title);
+    }
+
+    function updateCartBar() {
+      const bar = document.getElementById("cartBar");
+      if (!cart.length) {
+        bar.classList.add("hidden");
+        return;
+      }
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      document.getElementById("cartSummary").textContent = `السلة: ${cart.length} منتج`;
+      document.getElementById("cartTotal").textContent = `المجموع: ${total.toLocaleString()} د.ع`;
+      bar.classList.remove("hidden");
+    }
+
+    document.getElementById("btnCheckout").addEventListener("click", () => {
+      if (!cart.length) return;
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      const summary = cart.map((i) => i.title).join("، ");
+      orders.unshift({
+        id: Date.now(),
+        type: "طلب محل",
+        title: summary,
+        price: total.toLocaleString() + " د.ع",
+        status: "قيد التجهيز",
+        time: new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" })
+      });
+      cart = [];
+      updateCartBar();
+      saveOrders();
+      showToast("تم تثبيت طلبك بنجاح ✅");
+      openTab("tab-orders");
+    });
+
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = LOCAL_SERVICES.map((s, idx) => `
+        <div class="card" style="margin:0; padding:12px; background:var(--card-2);">
+          <div style="font-size:1.6rem; margin-bottom:4px;">${s.ico}</div>
+          <div class="item-title">${s.title}</div>
+          <div class="item-meta">${s.desc}</div>
+          <div class="item-price" style="margin-bottom:8px;">${s.price}</div>
+          <button class="sm" onclick="bookService(${idx})" type="button">حجز فني</button>
+        </div>
+      `).join("");
+    }
+
+    function bookService(idx) {
+      const s = LOCAL_SERVICES[idx];
+      orders.unshift({
+        id: Date.now(),
+        type: "خدمة محلية",
+        title: s.title + " - " + s.desc,
+        price: s.price,
+        status: "بانتظار تأكيد الفني",
+        time: new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" })
+      });
+      saveOrders();
+      showToast("تم إرسال طلب: " + s.title);
+      openTab("tab-orders");
+    }
+
+    function renderOrders() {
+      const list = document.getElementById("ordersList");
+      if (!orders.length) {
+        list.innerHTML = `<div class="msg">لا توجد طلبات حالياً. ابدأ بالطلب من المحلات أو التكسي أو الخدمات المحلية.</div>`;
+        return;
+      }
+      list.innerHTML = orders.map((o) => `
+        <div class="item-card">
+          <div class="item-info">
+            <span class="badge green">${o.type} • ${o.time}</span>
+            <div class="item-title">${o.title}</div>
+            <div class="item-meta">الحالة: ${o.status}</div>
+            <div class="item-price">${o.price}</div>
+          </div>
+          <button class="danger sm" style="width:auto; padding:7px 10px;" onclick="deleteOrder(${o.id})" type="button">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    function deleteOrder(id) {
+      orders = orders.filter((o) => o.id !== id);
+      saveOrders();
+      showToast("تم حذف الطلب");
+    }
+
+    document.getElementById("btnClearOrders").addEventListener("click", () => {
+      orders = [];
+      saveOrders();
+      showToast("تم مسح سجل الطلبات");
+    });
+
+    document.getElementById("btnOrderTaxi").addEventListener("click", () => {
+      const from = document.getElementById("taxiFrom").value.trim();
+      const to = document.getElementById("taxiTo").value.trim();
+      const [carType, estPrice] = document.getElementById("taxiType").value.split("|");
+      const note = document.getElementById("taxiNote").value.trim();
+      if (!from || !to) {
+        showToast("أدخل نقطة الانطلاق والوجهة أولاً");
+        return;
+      }
+      orders.unshift({
+        id: Date.now(),
+        type: "تكسي (" + carType + ")",
+        title: `من: ${from} → إلى: ${to}` + (note ? ` (${note})` : ""),
+        price: Number(estPrice).toLocaleString() + " د.ع (تقديري)",
+        status: "جاري البحث عن سائق",
+        time: new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" })
+      });
+      document.getElementById("taxiFrom").value = "";
+      document.getElementById("taxiTo").value = "";
+      document.getElementById("taxiNote").value = "";
+      saveOrders();
+      showToast("تم طلب التكسي بنجاح 🚕");
+      openTab("tab-orders");
+    });
+
+    // أحداث الأقسام والبحث
+    document.querySelectorAll("#catGrid .cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#catGrid .cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderShops();
+      });
+    });
+    document.getElementById("shopSearch").addEventListener("input", renderShops);
 
     async function checkConnection() {
       if (!window.supabase || typeof window.supabase.createClient !== "function") {
@@ -271,7 +639,7 @@
         return;
       }
       updateUserUI(data.user);
-      setConnected(true, "تم إنشاء الحساب بنجاح. إذا كان تأكيد البريد مفعلاً، راجع صندوق الوارد أو Spam.");
+      setConnected(true, "تم إنشاء الحساب بنجاح.");
     });
 
     document.getElementById("btnSignIn").addEventListener("click", async () => {
@@ -301,10 +669,13 @@
 
     document.getElementById("btnCheck").addEventListener("click", checkConnection);
 
-    document.querySelectorAll(".bottom-nav button").forEach((btn) => {
+    document.querySelectorAll(".top-nav button").forEach((btn) => {
       btn.addEventListener("click", () => openTab(btn.dataset.tab));
     });
 
+    renderShops();
+    renderServices();
+    renderOrders();
     checkConnection();
   </script>
 </body>
