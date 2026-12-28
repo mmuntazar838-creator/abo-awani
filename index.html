@@ -6,7 +6,7 @@
   <title>أبو عواني - منصة الخدمات المحلية</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-  .hidden { display: none !important; }
+    .hidden { display: none !important; }
     :root {
       --bg: #0f1714;
       --card: #16241f;
@@ -62,6 +62,7 @@
     button { background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; border: none; }
     button.gold { background: var(--gold); color: #111; }
     button.secondary { background: #22352e; color: var(--text); }
+    button.danger { background: #991b1b; color: #fff; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
     .row > * { flex: 1 1 140px; }
     .msg {
@@ -74,7 +75,6 @@
       line-height: 1.5;
       white-space: pre-wrap;
     }
-    
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -106,6 +106,7 @@
   </header>
 
   <main class="container">
+    <!-- واجهة تسجيل الدخول -->
     <section id="tab-home" class="card">
       <h2>تسجيل الدخول / إنشاء حساب</h2>
       <p style="color:var(--muted); margin-top:0;">الدخول بالبريد الإلكتروني وكلمة المرور فقط.</p>
@@ -116,7 +117,7 @@
       <label for="password">كلمة المرور</label>
       <input id="password" type="password" placeholder="6 أحرف أو أكثر" autocomplete="current-password" />
 
-            <div id="roleWrap" class="hidden">
+      <div id="roleWrap" class="hidden">
         <label for="role">نوع الحساب</label>
         <select id="role">
           <option value="customer">زبون</option>
@@ -132,12 +133,12 @@
 
       <div class="row" style="margin-top:8px;">
         <button id="btnCheck" class="secondary" type="button">فحص الاتصال الآن</button>
-        <button id="btnSignOut" class="secondary hidden" type="button">تسجيل خروج</button>
       </div>
 
       <div id="statusBox" class="msg">جاري فحص الاتصال بـ Supabase...</div>
     </section>
 
+    <!-- أقسام التطبيق بعد الدخول -->
     <section id="tab-shops" class="card hidden">
       <h2>المحلات</h2>
       <p style="color:var(--muted);">سيتم عرض المحلات المتاحة بعد تفعيل الاتصال والجداول.</p>
@@ -153,17 +154,25 @@
       <p style="color:var(--muted);">سجل طلباتك الحالية والسابقة.</p>
     </section>
 
+    <section id="tab-local" class="card hidden">
+      <h2>محلي</h2>
+      <p style="color:var(--muted);">الخدمات المحلية المتوفرة في منطقتك.</p>
+    </section>
+
     <section id="tab-account" class="card hidden">
       <h2>حسابي</h2>
       <div id="accountInfo" class="msg">لم يتم تسجيل الدخول بعد.</div>
+      <div style="margin-top:14px;">
+        <button id="btnSignOut" class="danger" type="button">تسجيل خروج</button>
+      </div>
     </section>
   </main>
 
   <nav id="bottomNav" class="bottom-nav hidden">
-    <button class="active" data-tab="tab-home">المحلات</button>
+    <button class="active" data-tab="tab-shops">المحلات</button>
     <button data-tab="tab-taxi">تكسي</button>
     <button data-tab="tab-orders">الطلبات</button>
-    <button data-tab="tab-shops">محلي</button>
+    <button data-tab="tab-local">محلي</button>
     <button data-tab="tab-account">حسابي</button>
   </nav>
 
@@ -171,11 +180,12 @@
     const SUPABASE_URL = "https://mipmemqnmiosvmbxnxhv.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_hQ1AApLArcK6Y8aKcCwP-w_Vc3HRV_Q";
 
-
     const badge = document.getElementById("connBadge");
     const box = document.getElementById("statusBox");
     const accountInfo = document.getElementById("accountInfo");
     const bottomNav = document.getElementById("bottomNav");
+    const tabHome = document.getElementById("tab-home");
+    const btnSignOut = document.getElementById("btnSignOut");
 
     let sb = null;
 
@@ -185,6 +195,38 @@
       if (message) box.textContent = message;
     }
 
+    function openTab(tabId) {
+      document.querySelectorAll("main section").forEach((sec) => sec.classList.add("hidden"));
+      const targetSec = document.getElementById(tabId);
+      if (targetSec) targetSec.classList.remove("hidden");
+
+      document.querySelectorAll(".bottom-nav button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+    }
+
+    function updateUserUI(user) {
+      if (user) {
+        // مسجل دخول: إخفاء واجهة الدخول وإظهار التطبيق والشريط السفلي
+        tabHome.classList.add("hidden");
+        bottomNav.classList.remove("hidden");
+        accountInfo.textContent = "البريد: " + user.email + "\nالمعرف: " + user.id;
+
+        // إذا كانت الشاشة الحالية هي شاشة الدخول، انتقل تلقائياً لتبويب المحلات
+        const anyAppTabVisible = Array.from(document.querySelectorAll("main section"))
+          .some((sec) => sec.id !== "tab-home" && !sec.classList.contains("hidden"));
+        if (!anyAppTabVisible) {
+          openTab("tab-shops");
+        }
+      } else {
+        // غير مسجل دخول: إظهار واجهة الدخول وإخفاء كل تبويبات التطبيق والشريط السفلي
+        document.querySelectorAll("main section").forEach((sec) => sec.classList.add("hidden"));
+        tabHome.classList.remove("hidden");
+        bottomNav.classList.add("hidden");
+        accountInfo.textContent = "لم يتم تسجيل الدخول بعد.";
+      }
+    }
+
     async function checkConnection() {
       if (!window.supabase || typeof window.supabase.createClient !== "function") {
         setConnected(false, "فشل تحميل مكتبة Supabase من CDN. تأكد من الإنترنت أو جرّب متصفح آخر.");
@@ -192,6 +234,11 @@
       }
       try {
         sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        sb.auth.onAuthStateChange((_event, session) => {
+          updateUserUI(session?.user || null);
+        });
+
         const { data, error } = await sb.auth.getSession();
         if (error) {
           setConnected(false, "خطأ في جلسة Supabase: " + error.message);
@@ -201,16 +248,6 @@
         setConnected(true, "تم الاتصال بـ Supabase بنجاح. يمكنك الآن إنشاء حساب أو تسجيل الدخول.");
       } catch (err) {
         setConnected(false, "تعذر الاتصال بـ Supabase: " + (err?.message || err));
-      }
-    }
-
-    function updateUserUI(user) {
-      if (user) {bottomNav?.classList.remove("hidden");
-       btnSignOut.classList.remove("hidden");
-        accountInfo.textContent = "البريد: " + user.email + "\nالمعرف: " + user.id;
-      } else {bottomNav?.classList.add("hidden");
-        btnSignOut.classList.add("hidden");
-        accountInfo.textContent = "لم يتم تسجيل الدخول بعد.";
       }
     }
 
@@ -265,13 +302,7 @@
     document.getElementById("btnCheck").addEventListener("click", checkConnection);
 
     document.querySelectorAll(".bottom-nav button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".bottom-nav button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.tab;
-        document.querySelectorAll("main section").forEach((sec) => sec.classList.add("hidden"));
-        document.getElementById(target).classList.remove("hidden");
-      });
+      btn.addEventListener("click", () => openTab(btn.dataset.tab));
     });
 
     checkConnection();
