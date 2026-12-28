@@ -115,12 +115,14 @@
       <label for="password">كلمة المرور</label>
       <input id="password" type="password" placeholder="6 أحرف أو أكثر" autocomplete="current-password" />
 
-      <label for="role">نوع الحساب</label>
-      <select id="role">
-        <option value="customer">زبون</option>
-        <option value="merchant">محل</option>
-        <option value="driver">سائق تكسي</option>
-      </select>
+            <div id="roleWrap" class="hidden">
+        <label for="role">نوع الحساب</label>
+        <select id="role">
+          <option value="customer">زبون</option>
+          <option value="merchant">محل</option>
+          <option value="driver">سائق تكسي</option>
+        </select>
+      </div>
 
       <div class="row" style="margin-top:14px;">
         <button id="btnSignUp" class="gold" type="button">إنشاء حساب</button>
