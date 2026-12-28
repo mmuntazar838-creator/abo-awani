@@ -156,7 +156,7 @@
     </section>
   </main>
 
-  <nav class="bottom-nav">
+  <nav id="bottomNav" class="bottom-nav hidden">
     <button class="active" data-tab="tab-home">المحلات</button>
     <button data-tab="tab-taxi">تكسي</button>
     <button data-tab="tab-orders">الطلبات</button>
@@ -172,7 +172,7 @@
     const badge = document.getElementById("connBadge");
     const box = document.getElementById("statusBox");
     const accountInfo = document.getElementById("accountInfo");
-    const btnSignOut = document.getElementById("btnSignOut");
+    const bottomNav = document.getElementById("bottomNav");
 
     let sb = null;
 
