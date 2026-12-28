@@ -28,46 +28,52 @@
       top: 0;
       z-index: 10;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
     .brand h1 { margin: 0; font-size: 1.15rem; }
     .brand small { color: #d9ece6; display: block; font-size: 0.78rem; }
+    .status {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.25);
+    }
+    .status.ok { background: #15803d; color: #fff; }
+    .status.err { background: #a16207; color: #fff; }
     .container { max-width: 720px; margin: 16px auto; padding: 0 14px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
+    label { display: block; margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
     input, select, button {
       width: 100%;
       padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 0.95rem;
     }
     input, select { background: #0d1512; color: var(--text); }
-    button {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-    }
+    button { background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; border: none; }
     button.gold { background: var(--gold); color: #111; }
-    button.danger { background: #7f1d1d; color: #fff; }
+    button.secondary { background: #22352e; color: var(--text); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
     .row > * { flex: 1 1 140px; }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      background: rgba(229, 169, 34, 0.16);
-      color: var(--gold);
-      border: 1px solid rgba(229, 169, 34, 0.4);
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0d1512;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
     }
+    .hidden { display: none; }
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -79,125 +85,192 @@
       z-index: 20;
     }
     .bottom-nav button {
-      margin: 0;
       background: transparent;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       padding: 8px 4px;
+      margin: 0;
+      border-radius: 8px;
     }
-    .bottom-nav button.active {
-      color: var(--gold);
-      background: rgba(229, 169, 34, 0.12);
-    }
-    .hidden { display: none; }
-    .msg { color: var(--gold); font-size: 0.88rem; margin-top: 8px; }
+    .bottom-nav button.active { background: var(--gold); color: #111; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <svg width="38" height="38" viewBox="0 0 64 64" aria-label="أبو عواني">
-        <rect width="64" height="64" rx="16" fill="#0b3f34"/>
-        <circle cx="32" cy="32" r="20" fill="none" stroke="#e5a922" stroke-width="3"/>
-        <path d="M20 38h24l-3-12H23l-3 12zm6-12a6 6 0 0 1 12 0" fill="#e5a922"/>
-      </svg>
-      <div>
-        <h1>أبو عواني</h1>
-        <small id="roleLabel">منصة الخدمات المحلية</small>
-      </div>
+      <h1>أبو عواني</h1>
+      <small>منصة الخدمات المحلية</small>
     </div>
-    <span class="badge" id="statusBadge">غير متصل</span>
+    <div id="connBadge" class="status err">غير متصل</div>
   </header>
 
   <main class="container">
-    <!-- شاشة الدخول والتسجيل: إيميل ورمز فقط بدون رقم هاتف -->
-    <section id="authView" class="card">
+    <section id="tab-home" class="card">
       <h2>تسجيل الدخول / إنشاء حساب</h2>
-      <p style="color:var(--muted);margin:4px 0 10px">الدخول بالبريد الإلكتروني وكلمة المرور فقط.</p>
-      <input id="emailInput" type="email" placeholder="البريد الإلكتروني" required />
-      <input id="passwordInput" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)" required />
-      <select id="roleSelect">
+      <p style="color:var(--muted); margin-top:0;">الدخول بالبريد الإلكتروني وكلمة المرور فقط.</p>
+
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" placeholder="example@gmail.com" autocomplete="email" />
+
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" placeholder="6 أحرف أو أكثر" autocomplete="current-password" />
+
+      <label for="role">نوع الحساب</label>
+      <select id="role">
         <option value="customer">زبون</option>
-        <option value="merchant">صاحب محل أو خدمة</option>
-        <option value="driver">سائق تكسي وتوصيل</option>
+        <option value="merchant">محل</option>
+        <option value="driver">سائق تكسي</option>
       </select>
-      <div class="row">
-        <button id="loginBtn" type="button">دخول</button>
-        <button id="signupBtn" class="gold" type="button">إنشاء حساب</button>
+
+      <div class="row" style="margin-top:14px;">
+        <button id="btnSignUp" class="gold" type="button">إنشاء حساب</button>
+        <button id="btnSignIn" type="button">دخول</button>
       </div>
-      <div id="authMsg" class="msg"></div>
+
+      <div class="row" style="margin-top:8px;">
+        <button id="btnCheck" class="secondary" type="button">فحص الاتصال الآن</button>
+        <button id="btnSignOut" class="secondary hidden" type="button">تسجيل خروج</button>
+      </div>
+
+      <div id="statusBox" class="msg">جاري فحص الاتصال بـ Supabase...</div>
     </section>
 
-    <!-- تبويب المحلات -->
-    <section id="tab-shops" class="hidden">
-      <div class="card">
-        <input id="searchInput" type="search" placeholder="ابحث عن محل أو خدمة..." />
-        <select id="categoryFilter">
-          <option value="all">كل الأقسام</option>
-          <option value="سوبرماركت">سوبرماركت</option>
-          <option value="مخبز">مخبز</option>
-          <option value="صيدلية">صيدلية</option>
-          <option value="مطعم">مطعم</option>
-        </select>
-      </div>
-      <div id="shopsList"></div>
+    <section id="tab-shops" class="card hidden">
+      <h2>المحلات</h2>
+      <p style="color:var(--muted);">سيتم عرض المحلات المتاحة بعد تفعيل الاتصال والجداول.</p>
     </section>
 
-    <!-- تبويب التكسي -->
     <section id="tab-taxi" class="card hidden">
-      <h2>طلب تكسي أو توصيل محلي</h2>
-      <input id="pickupInput" placeholder="نقطة الانطلاق (أقرب نقطة دالة)" />
-      <input id="dropoffInput" placeholder="نقطة الوصول" />
-      <button id="taxiBtn" class="gold" type="button">إرسال طلب التكسي</button>
-      <div id="taxiMsg" class="msg"></div>
+      <h2>تكسي</h2>
+      <p style="color:var(--muted);">خدمة النقل المحلي.</p>
     </section>
 
-    <!-- تبويب الطلبات -->
-    <section id="tab-orders" class="hidden">
-      <div id="ordersList"></div>
+    <section id="tab-orders" class="card hidden">
+      <h2>الطلبات</h2>
+      <p style="color:var(--muted);">سجل طلباتك الحالية والسابقة.</p>
     </section>
 
-    <!-- تبويب محلي (إدارة المحل / المنتجات) -->
-    <section id="tab-local" class="card hidden">
-      <h2>إدارة المحل والمنتجات</h2>
-      <input id="shopNameInput" placeholder="اسم المحل (مثال: محل المرتضى)" />
-      <input id="shopLandmarkInput" placeholder="أقرب نقطة دالة" />
-      <button id="saveShopBtn" type="button">حفظ بيانات المحل</button>
-      <hr style="border-color:var(--border);margin:14px 0" />
-      <input id="prodNameInput" placeholder="اسم المنتج" />
-      <input id="prodPriceInput" type="number" placeholder="السعر (د.ع)" />
-      <button id="addProdBtn" class="gold" type="button">إضافة منتج</button>
-      <div id="localMsg" class="msg"></div>
-    </section>
-
-    <!-- تبويب حسابي (زر الخروج هنا) -->
     <section id="tab-account" class="card hidden">
       <h2>حسابي</h2>
-      <p id="accountInfo" style="color:var(--muted)"></p>
-      <button id="logoutBtn" class="danger" type="button">خروج</button>
+      <div id="accountInfo" class="msg">لم يتم تسجيل الدخول بعد.</div>
     </section>
   </main>
 
   <nav class="bottom-nav">
-    <button class="active" data-tab="shops">المحلات</button>
-    <button data-tab="taxi">تكسي</button>
-    <button data-tab="orders">الطلبات</button>
-    <button data-tab="local">محلي</button>
-    <button data-tab="account">حسابي</button>
+    <button class="active" data-tab="tab-home">المحلات</button>
+    <button data-tab="tab-taxi">تكسي</button>
+    <button data-tab="tab-orders">الطلبات</button>
+    <button data-tab="tab-shops">محلي</button>
+    <button data-tab="tab-account">حسابي</button>
   </nav>
 
   <script>
-    // ضع بيانات مشروعك من Supabase -> Project Settings -> API
     const SUPABASE_URL = "https://mipmemqnmiosvmbxnxhv.supabase.co";
-
-
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1pcG1lbXFubWlvc3ZtYnhueGh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNzU5NzksImV4cCI6MjExMzk1MTk3OX0.5rkoBAJ4hfvhbXz9vHRcm0LinjkBj70ahMRgz21gwMg";
 
+    const badge = document.getElementById("connBadge");
+    const box = document.getElementById("statusBox");
+    const accountInfo = document.getElementById("accountInfo");
+    const btnSignOut = document.getElementById("btnSignOut");
 
-    const sb = (SUPABASE_URL.startsWith("http"))
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
+    let sb = null;
 
-    const demoShops = [
-      { name: "محل المرتضى", category: "سوبرماركت", landmark: "مجاور حسينية محمد باقر الصدر", open: true },
-      {
+    function setConnected(ok, message) {
+      badge.textContent = ok ? "متصل" : "غير متصل";
+      badge.className = "status " + (ok ? "ok" : "err");
+      if (message) box.textContent = message;
+    }
+
+    async function checkConnection() {
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        setConnected(false, "فشل تحميل مكتبة Supabase من CDN. تأكد من الإنترنت أو جرّب متصفح آخر.");
+        return;
+      }
+      try {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data, error } = await sb.auth.getSession();
+        if (error) {
+          setConnected(false, "خطأ في جلسة Supabase: " + error.message);
+          return;
+        }
+        updateUserUI(data?.session?.user || null);
+        setConnected(true, "تم الاتصال بـ Supabase بنجاح. يمكنك الآن إنشاء حساب أو تسجيل الدخول.");
+      } catch (err) {
+        setConnected(false, "تعذر الاتصال بـ Supabase: " + (err?.message || err));
+      }
+    }
+
+    function updateUserUI(user) {
+      if (user) {
+        btnSignOut.classList.remove("hidden");
+        accountInfo.textContent = "البريد: " + user.email + "\nالمعرف: " + user.id;
+      } else {
+        btnSignOut.classList.add("hidden");
+        accountInfo.textContent = "لم يتم تسجيل الدخول بعد.";
+      }
+    }
+
+    document.getElementById("btnSignUp").addEventListener("click", async () => {
+      if (!sb) return checkConnection();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const role = document.getElementById("role").value;
+      if (!email || password.length < 6) {
+        setConnected(false, "أدخل بريد إلكتروني صحيح وكلمة مرور 6 أحرف أو أكثر.");
+        return;
+      }
+      box.textContent = "جاري إنشاء الحساب...";
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { role } }
+      });
+      if (error) {
+        setConnected(false, "فشل إنشاء الحساب: " + error.message);
+        return;
+      }
+      updateUserUI(data.user);
+      setConnected(true, "تم إنشاء الحساب بنجاح. إذا كان تأكيد البريد مفعلاً، راجع صندوق الوارد أو Spam.");
+    });
+
+    document.getElementById("btnSignIn").addEventListener("click", async () => {
+      if (!sb) return checkConnection();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      if (!email || !password) {
+        setConnected(false, "أدخل البريد الإلكتروني وكلمة المرور.");
+        return;
+      }
+      box.textContent = "جاري تسجيل الدخول...";
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        setConnected(false, "فشل تسجيل الدخول: " + error.message);
+        return;
+      }
+      updateUserUI(data.user);
+      setConnected(true, "تم تسجيل الدخول بنجاح: " + data.user.email);
+    });
+
+    btnSignOut.addEventListener("click", async () => {
+      if (!sb) return;
+      await sb.auth.signOut();
+      updateUserUI(null);
+      setConnected(true, "تم تسجيل الخروج.");
+    });
+
+    document.getElementById("btnCheck").addEventListener("click", checkConnection);
+
+    document.querySelectorAll(".bottom-nav button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".bottom-nav button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.querySelectorAll("main section").forEach((sec) => sec.classList.add("hidden"));
+        document.getElementById(target).classList.remove("hidden");
+      });
+    });
+
+    checkConnection();
+  </script>
+</body>
+</html>
