@@ -204,10 +204,10 @@
     }
 
     function updateUserUI(user) {
-      if (user) {
-        btnSignOut.classList.remove("hidden");
+      if (user) {bottomNav?.classList.remove("hidden");
+       btnSignOut.classList.remove("hidden");
         accountInfo.textContent = "البريد: " + user.email + "\nالمعرف: " + user.id;
-      } else {
+      } else {bottomNav?.classList.add("hidden");
         btnSignOut.classList.add("hidden");
         accountInfo.textContent = "لم يتم تسجيل الدخول بعد.";
       }
