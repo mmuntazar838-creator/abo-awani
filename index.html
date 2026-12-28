@@ -45,7 +45,6 @@
     .status.ok { background: #15803d; color: #fff; }
     .status.err { background: #a16207; color: #fff; }
 
-    /* شريط الأيقونات العلوي */
     .top-nav {
       position: sticky;
       top: 64px;
@@ -60,7 +59,7 @@
     .top-nav button {
       background: transparent;
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 8px 2px;
       margin: 0;
       border-radius: 10px;
@@ -83,25 +82,35 @@
       padding: 16px;
       margin-bottom: 14px;
     }
-    h2 { margin: 0 0 8px; font-size: 1.1rem; }
-    h3 { margin: 0 0 8px; font-size: 0.98rem; color: var(--gold); }
-    p.sub { color: var(--muted); margin: 0 0 12px; font-size: 0.88rem; }
+    .support-banner {
+      background: #0d1d18;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .support-banner .phone { color: var(--gold); font-weight: 800; font-size: 1rem; direction: ltr; display: inline-block; margin-top: 4px; }
 
-    label { display: block; margin-top: 10px; font-size: 0.88rem; color: var(--muted); }
-    input, select, button, textarea {
+    h2 { margin: 0 0 6px; font-size: 1.1rem; }
+    h3 { margin: 0 0 8px; font-size: 0.98rem; color: var(--gold); }
+    p.sub { color: var(--muted); margin: 0 0 12px; font-size: 0.86rem; }
+
+    label { display: block; margin-top: 10px; font-size: 0.86rem; color: var(--muted); }
+    input, select, button {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       margin-top: 6px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
-    input, select, textarea { background: #0d1512; color: var(--text); }
+    input, select { background: #0d1512; color: var(--text); }
     button { background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; border: none; }
     button.gold { background: var(--gold); color: #111; }
     button.secondary { background: #22352e; color: var(--text); }
     button.danger { background: var(--danger); color: #fff; }
-    button.sm { padding: 7px 10px; font-size: 0.84rem; margin-top: 6px; }
+    button.sm { padding: 7px 10px; font-size: 0.82rem; margin-top: 6px; }
 
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
     .row > * { flex: 1 1 130px; }
@@ -109,30 +118,45 @@
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 10px;
       margin: 10px 0 14px;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .cat-btn {
+    .tile {
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 6px;
+      border-radius: 14px;
+      padding: 14px 6px;
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       margin: 0;
+      text-align: center;
     }
-    .cat-btn .big { font-size: 1.5rem; }
-    .cat-btn.active { border-color: var(--gold); background: rgba(229,169,34,0.14); color: var(--gold); }
+    .tile .big { font-size: 1.7rem; }
+    .tile.active { border-color: var(--gold); background: rgba(229,169,34,0.14); color: var(--gold); }
+
+    .panel-box {
+      background: #0d1512;
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0 14px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
 
     .item-card {
       background: var(--card-2);
@@ -148,7 +172,10 @@
     .item-info { flex: 1; }
     .item-title { font-weight: 700; font-size: 0.95rem; }
     .item-meta { color: var(--muted); font-size: 0.8rem; margin-top: 3px; }
-    .item-price { color: var(--gold); font-weight: 800; font-size: 0.88rem; margin-top: 4px; }
+    .item-price { color: var(--gold); font-weight: 800; font-size: 0.9rem; }
+    .price-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .price-row input { width: 120px; margin: 0; padding: 6px 8px; font-size: 0.84rem; }
+    .item-actions { display: flex; flex-direction: column; gap: 6px; min-width: 84px; }
 
     .msg {
       margin-top: 10px;
@@ -164,7 +191,7 @@
       display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       background: rgba(229,169,34,0.18);
       color: var(--gold);
@@ -213,6 +240,10 @@
       <span class="ico">🏪</span>
       <span>المحلات</span>
     </button>
+    <button data-tab="tab-local" type="button">
+      <span class="ico">🛠️</span>
+      <span>خدمات منزلية</span>
+    </button>
     <button data-tab="tab-taxi" type="button">
       <span class="ico">🚕</span>
       <span>تكسي</span>
@@ -220,10 +251,6 @@
     <button data-tab="tab-orders" type="button">
       <span class="ico">📦</span>
       <span>الطلبات</span>
-    </button>
-    <button data-tab="tab-local" type="button">
-      <span class="ico">🛠️</span>
-      <span>محلي</span>
     </button>
     <button data-tab="tab-account" type="button">
       <span class="ico">👤</span>
@@ -266,32 +293,98 @@
 
     <!-- 1. قسم المحلات -->
     <section id="tab-shops" class="card hidden">
-      <h2>المحلات والتسوق</h2>
-      <p class="sub">اختر القسم، أضف للسلة، وثبّت طلبك مباشرة.</p>
-
-      <input id="shopSearch" type="search" placeholder="ابحث عن محل أو منتج..." />
-
-      <div class="grid-3" id="catGrid">
-        <button class="cat-btn active" data-cat="الكل" type="button"><span class="big">🛍️</span><span>الكل</span></button>
-        <button class="cat-btn" data-cat="مطاعم" type="button"><span class="big">🍔</span><span>مطاعم</span></button>
-        <button class="cat-btn" data-cat="أسواق" type="button"><span class="big">🛒</span><span>أسواق</span></button>
-        <button class="cat-btn" data-cat="صيدليات" type="button"><span class="big">💊</span><span>صيدليات</span></button>
-        <button class="cat-btn" data-cat="مخابز" type="button"><span class="big">🥖</span><span>مخابز</span></button>
-        <button class="cat-btn" data-cat="ماء وغاز" type="button"><span class="big">🛢️</span><span>ماء وغاز</span></button>
+      <div class="support-banner">
+        <div style="font-weight:700;">الدعم الفني والطلبات</div>
+        <div class="phone">📞 0770 123 4567</div>
       </div>
 
-      <div id="cartBar" class="cart-bar hidden">
-        <div>
-          <div style="font-weight:800;" id="cartSummary">السلة: 0 منتجات</div>
-          <div style="font-size:0.8rem; color:#d9ece6;" id="cartTotal">المجموع: 0 د.ع</div>
+      <!-- شبكة الأقسام -->
+      <div id="shopCatsView">
+        <h2>اختر القسم</h2>
+        <p class="sub">ادخل لأي قسم لتصفح المنتجات أو إضافة منتج جديد وتحديد سعره داخله.</p>
+        <div class="grid-3" id="shopCatGrid"></div>
+      </div>
+
+      <!-- عرض داخل القسم المحدد -->
+      <div id="shopDetailView" class="hidden">
+        <div class="section-head">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="btnBackToShopCats" class="secondary sm" style="width:auto; margin:0;" type="button">↩ رجوع</button>
+            <h2 id="currentShopCatTitle" style="margin:0;">القسم</h2>
+          </div>
+          <button id="btnToggleAddShopItem" class="gold sm" style="width:auto; margin:0;" type="button">+ إضافة منتج هنا</button>
         </div>
-        <button id="btnCheckout" class="gold sm" style="width:auto; padding:9px 14px; margin:0;" type="button">تثبيت الطلب</button>
-      </div>
 
-      <div id="shopsList"></div>
+        <div id="addShopItemPanel" class="panel-box hidden">
+          <h3 id="addShopItemHeading">إضافة منتج جديد</h3>
+          <label for="newShopTitle">اسم المنتج / المحل</label>
+          <input id="newShopTitle" type="text" placeholder="مثال: كباب عراقي نفر" />
+          <div class="row">
+            <div>
+              <label for="newShopPrice">السعر (د.ع)</label>
+              <input id="newShopPrice" type="number" min="250" step="250" placeholder="5000" />
+            </div>
+            <div>
+              <label for="newShopEta">وقت التوصيل</label>
+              <input id="newShopEta" type="text" value="25 د" />
+            </div>
+          </div>
+          <label for="newShopDesc">الوصف</label>
+          <input id="newShopDesc" type="text" placeholder="تفاصيل مختصرة عن المنتج" />
+          <div class="row" style="margin-top:10px;">
+            <button id="btnSaveShopItem" class="gold sm" type="button">حفظ داخل القسم</button>
+            <button id="btnCancelShopItem" class="secondary sm" type="button">إلغاء</button>
+          </div>
+        </div>
+
+        <div id="cartBar" class="cart-bar hidden">
+          <div>
+            <div style="font-weight:800;" id="cartSummary">السلة: 0 منتجات</div>
+            <div style="font-size:0.8rem; color:#d9ece6;" id="cartTotal">المجموع: 0 د.ع</div>
+          </div>
+          <button id="btnCheckout" class="gold sm" style="width:auto; padding:9px 14px; margin:0;" type="button">تثبيت الطلب</button>
+        </div>
+
+        <div id="shopItemsList"></div>
+      </div>
     </section>
 
-    <!-- 2. قسم التكسي -->
+    <!-- 2. قسم الخدمات المنزلية والصيانة -->
+    <section id="tab-local" class="card hidden">
+      <div id="serviceCatsView">
+        <h2>الخدمات المنزلية والصيانة</h2>
+        <p class="sub">اختر نوع الخدمة لعرض العروض أو إضافة خدمة وتحديد سعرها داخل القسم.</p>
+        <div class="grid-3" id="serviceCatGrid"></div>
+      </div>
+
+      <div id="serviceDetailView" class="hidden">
+        <div class="section-head">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="btnBackToServiceCats" class="secondary sm" style="width:auto; margin:0;" type="button">↩ رجوع</button>
+            <h2 id="currentServiceCatTitle" style="margin:0;">الخدمة</h2>
+          </div>
+          <button id="btnToggleAddServiceItem" class="gold sm" style="width:auto; margin:0;" type="button">+ إضافة خدمة هنا</button>
+        </div>
+
+        <div id="addServiceItemPanel" class="panel-box hidden">
+          <h3 id="addServiceItemHeading">إضافة خدمة / سعر جديد</h3>
+          <label for="newServiceTitle">اسم الخدمة</label>
+          <input id="newServiceTitle" type="text" placeholder="مثال: تصليح تسريب ماء" />
+          <label for="newServicePrice">السعر (د.ع)</label>
+          <input id="newServicePrice" type="number" min="1000" step="500" placeholder="10000" />
+          <label for="newServiceDesc">الوصف</label>
+          <input id="newServiceDesc" type="text" placeholder="تفاصيل العمل أو الفني" />
+          <div class="row" style="margin-top:10px;">
+            <button id="btnSaveServiceItem" class="gold sm" type="button">حفظ داخل القسم</button>
+            <button id="btnCancelServiceItem" class="secondary sm" type="button">إلغاء</button>
+          </div>
+        </div>
+
+        <div id="serviceItemsList"></div>
+      </div>
+    </section>
+
+    <!-- 3. قسم التكسي -->
     <section id="tab-taxi" class="card hidden">
       <h2>طلب تكسي</h2>
       <p class="sub">احجز سائقاً قريباً من موقعك بسرعة.</p>
@@ -315,7 +408,7 @@
       <button id="btnOrderTaxi" class="gold" style="margin-top:14px;" type="button">🚕 طلب تكسي الآن</button>
     </section>
 
-    <!-- 3. قسم الطلبات -->
+    <!-- 4. قسم الطلبات -->
     <section id="tab-orders" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <h2>طلباتي</h2>
@@ -323,14 +416,6 @@
       </div>
       <p class="sub">جميع طلبات المحلات والتكسي والصيانة المسجلة.</p>
       <div id="ordersList"></div>
-    </section>
-
-    <!-- 4. قسم محلي (الخدمات والصيانة) -->
-    <section id="tab-local" class="card hidden">
-      <h2>الخدمات المحلية والصيانة</h2>
-      <p class="sub">اطلب فني صيانة أو خدمة منزلية لباب بيتك.</p>
-
-      <div class="grid-2" id="servicesGrid"></div>
     </section>
 
     <!-- 5. قسم حسابي -->
@@ -360,30 +445,49 @@
     const toastEl = document.getElementById("toast");
 
     let sb = null;
-    let activeCat = "الكل";
+    let currentShopCat = null;
+    let currentServiceCat = null;
     let cart = [];
     let orders = JSON.parse(localStorage.getItem("abo_awani_orders") || "[]");
 
-    // بيانات المحلات والخدمات
-    const CATALOG = [
-      { id: 1, cat: "مطاعم", title: "مشويات أبو عواني", desc: "كباب، تكة، معلاك، دجاج شوي", price: 12000, eta: "30 د" },
-      { id: 2, cat: "مطاعم", title: "فلافل وشاورما الدار", desc: "وجبة شاورما دجاج + مقبلات", price: 4500, eta: "20 د" },
-      { id: 3, cat: "أسواق", title: "سوق البركة المركزي", desc: "سلة مواد غذائية يومية", price: 15000, eta: "25 د" },
-      { id: 4, cat: "أسواق", title: "خضار وفواكه طازجة", desc: "خضروات وفواكه مشكلة (3 كغم)", price: 6000, eta: "20 د" },
-      { id: 5, cat: "صيدليات", title: "صيدلية الشفاء", desc: "مسكنات ومستلزمات طبية عامة", price: 3500, eta: "15 د" },
-      { id: 6, cat: "مخابز", title: "فرن النور الحجري", desc: "صمون حار + خبز تنور (10 قطع)", price: 2000, eta: "15 د" },
-      { id: 7, cat: "ماء وغاز", title: "قنينة غاز منزلية", desc: "تبديل وتوصيل لباب البيت", price: 5000, eta: "25 د" },
-      { id: 8, cat: "ماء وغاز", title: "ماء شرب (كارتون 24 قنينة)", desc: "توصيل سريع للمنازل والمحلات", price: 3000, eta: "20 د" }
+    const SHOP_CATS = [
+      { id: "مطاعم", ico: "🍔", name: "مطاعم" },
+      { id: "أسواق", ico: "🛒", name: "أسواق" },
+      { id: "صيدليات", ico: "💊", name: "صيدليات" },
+      { id: "مخابز", ico: "🥖", name: "مخابز" },
+      { id: "ماء وغاز", ico: "🛢️", name: "ماء وغاز" },
+      { id: "خضار وفواكه", ico: "🍎", name: "خضار وفواكه" }
     ];
 
-    const LOCAL_SERVICES = [
-      { ico: "⚡", title: "كهربائي منازل", desc: "تأسيس وصيانة أعطال", price: "10,000 د.ع فما فوق" },
-      { ico: "🚰", title: "سباك (تأسيسات صحية)", desc: "كشف تسريب وتصليح خلاطات", price: "12,000 د.ع فما فوق" },
-      { ico: "❄️", title: "فني تكييف وسبالت", desc: "تنظيف وشحن غاز وصيانة", price: "15,000 د.ع فما فوق" },
-      { ico: "🧹", title: "خدمات تنظيف", desc: "تنظيف منازل ومكاتب", price: "25,000 د.ع" },
-      { ico: "🪚", title: "نجار وأثاث", desc: "تصليح أبواب وخزائن", price: "10,000 د.ع فما فوق" },
-      { ico: "🔧", title: "حداد وصيانة عامة", desc: "لحام وأعمال حديد", price: "15,000 د.ع فما فوق" }
+    const SERVICE_CATS = [
+      { id: "السباكة", ico: "🚰", name: "السباكة" },
+      { id: "الكهرباء", ico: "⚡", name: "الكهرباء" },
+      { id: "التكييف", ico: "❄️", name: "التكييف" },
+      { id: "غسيل الأثاث", ico: "🛋️", name: "غسيل الأثاث" },
+      { id: "الأجهزة المنزلية", ico: "🧺", name: "الأجهزة المنزلية" },
+      { id: "النجارة والحدادة", ico: "🪚", name: "النجارة والحدادة" },
+      { id: "غسيل السيارات", ico: "🚗", name: "غسيل السيارات" },
+      { id: "مكافحة الحشرات", ico: "Spray", labelIco: "🧴", name: "مكافحة الحشرات" },
+      { id: "تنظيف عام", ico: "🧹", name: "تنظيف عام" }
     ];
+
+    const DEFAULT_SHOP_ITEMS = [
+      { id: 1, cat: "مطاعم", title: "مشويات أبو عواني", desc: "كباب، تكة، معلاك، دجاج شوي", price: 12000, eta: "30 د" },
+      { id: 2, cat: "أسواق", title: "سلة مواد غذائية يومية", desc: "سوق البركة المركزي", price: 15000, eta: "25 د" },
+      { id: 3, cat: "صيدليات", title: "مستلزمات طبية عامة", desc: "صيدلية الشفاء", price: 3500, eta: "15 د" },
+      { id: 4, cat: "مخابز", title: "صمون وخبز تنور (10 قطع)", desc: "فرن النور الحجري", price: 2000, eta: "15 د" },
+      { id: 5, cat: "ماء وغاز", title: "قنينة غاز منزلية", desc: "تبديل وتوصيل لباب البيت", price: 5000, eta: "25 د" },
+      { id: 6, cat: "خضار وفواكه", title: "سلة خضار وفواكه (3 كغم)", desc: "طازجة يومياً", price: 6000, eta: "20 د" }
+    ];
+
+    const DEFAULT_SERVICE_ITEMS = [
+      { id: 101, cat: "السباكة", title: "كشف تسريب وتصليح خلاط", desc: "فني صحي مختص", price: 12000 },
+      { id: 102, cat: "الكهرباء", title: "صيانة عطل كهربائي منزلي", desc: "تبديل قواطع ونقاط كهرباء", price: 10000 },
+      { id: 103, cat: "التكييف", title: "تنظيف وشحن غاز سبالت", desc: "خدمة منزلية مع فحص", price: 15000 }
+    ];
+
+    let shopItems = JSON.parse(localStorage.getItem("abo_awani_shop_items") || "null") || DEFAULT_SHOP_ITEMS;
+    let serviceItems = JSON.parse(localStorage.getItem("abo_awani_service_items") || "null") || DEFAULT_SERVICE_ITEMS;
 
     function showToast(text) {
       toastEl.textContent = text;
@@ -392,6 +496,8 @@
       window._t = setTimeout(() => toastEl.classList.add("hidden"), 2500);
     }
 
+    function saveShopItems() { localStorage.setItem("abo_awani_shop_items", JSON.stringify(shopItems)); }
+    function saveServiceItems() { localStorage.setItem("abo_awani_service_items", JSON.stringify(serviceItems)); }
     function saveOrders() {
       localStorage.setItem("abo_awani_orders", JSON.stringify(orders));
       renderOrders();
@@ -408,7 +514,6 @@
       document.querySelectorAll("main section").forEach((sec) => sec.classList.add("hidden"));
       const targetSec = document.getElementById(tabId);
       if (targetSec) targetSec.classList.remove("hidden");
-
       document.querySelectorAll(".top-nav button").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === tabId);
       });
@@ -420,12 +525,9 @@
         topNav.classList.remove("hidden");
         accountInfo.textContent = "البريد: " + user.email + "\nالمعرف: " + user.id;
         accountStats.textContent = "عدد الطلبات المسجلة: " + orders.length;
-
         const anyAppTabVisible = Array.from(document.querySelectorAll("main section"))
           .some((sec) => sec.id !== "tab-home" && !sec.classList.contains("hidden"));
-        if (!anyAppTabVisible) {
-          openTab("tab-shops");
-        }
+        if (!anyAppTabVisible) openTab("tab-shops");
       } else {
         document.querySelectorAll("main section").forEach((sec) => sec.classList.add("hidden"));
         tabHome.classList.remove("hidden");
@@ -434,61 +536,121 @@
       }
     }
 
-    function renderShops() {
-      const q = document.getElementById("shopSearch").value.trim().toLowerCase();
-      const filtered = CATALOG.filter((item) => {
-        const matchCat = activeCat === "الكل" || item.cat === activeCat;
-        const matchQ = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.includes(q);
-        return matchCat && matchQ;
-      });
+    // --- المحلات ---
+    function renderShopCatGrid() {
+      document.getElementById("shopCatGrid").innerHTML = SHOP_CATS.map((c) => `
+        <button class="tile" type="button" onclick="openShopCat('${c.id}')">
+          <span class="big">${c.ico}</span>
+          <span>${c.name}</span>
+        </button>
+      `).join("");
+    }
 
-      const list = document.getElementById("shopsList");
-      if (!filtered.length) {
-        list.innerHTML = `<div class="msg">لا توجد نتائج مطابقة للبحث.</div>`;
+    function openShopCat(catId) {
+      currentShopCat = catId;
+      document.getElementById("currentShopCatTitle").textContent = catId;
+      document.getElementById("addShopItemHeading").textContent = "إضافة منتج داخل قسم: " + catId;
+      document.getElementById("shopCatsView").classList.add("hidden");
+      document.getElementById("shopDetailView").classList.remove("hidden");
+      document.getElementById("addShopItemPanel").classList.add("hidden");
+      renderShopItems();
+    }
+
+    function renderShopItems() {
+      const items = shopItems.filter((i) => i.cat === currentShopCat);
+      const list = document.getElementById("shopItemsList");
+      if (!items.length) {
+        list.innerHTML = `<div class="msg">لا توجد منتجات في هذا القسم بعد. اضغط «+ إضافة منتج هنا» بالأعلى.</div>`;
         return;
       }
-
-      list.innerHTML = filtered.map((item) => `
+      list.innerHTML = items.map((item) => `
         <div class="item-card">
           <div class="item-info">
-            <span class="badge">${item.cat} • ${item.eta}</span>
+            <span class="badge">${item.eta || "25 د"}</span>
             <div class="item-title">${item.title}</div>
-            <div class="item-meta">${item.desc}</div>
-            <div class="item-price">${item.price.toLocaleString()} د.ع</div>
+            <div class="item-meta">${item.desc || ""}</div>
+            <div class="price-row">
+              <span class="item-price">${Number(item.price).toLocaleString()} د.ع</span>
+              <input id="sp-${item.id}" type="number" min="0" step="250" value="${item.price}" />
+              <button class="secondary sm" style="width:auto; margin:0; padding:6px 10px;" onclick="updateShopPrice(${item.id})" type="button">تحديث السعر</button>
+            </div>
           </div>
-          <button class="gold sm" style="width:auto; padding:9px 14px;" onclick="addToCart(${item.id})" type="button">+ أضف</button>
+          <div class="item-actions">
+            <button class="gold sm" onclick="addToCart(${item.id})" type="button">+ للسلة</button>
+            <button class="danger sm" onclick="deleteShopItem(${item.id})" type="button">حذف</button>
+          </div>
         </div>
       `).join("");
     }
 
-    function addToCart(id) {
-      const item = CATALOG.find((x) => x.id === id);
+    function updateShopPrice(id) {
+      const val = Number(document.getElementById("sp-" + id)?.value);
+      if (!Number.isFinite(val) || val <= 0) return showToast("أدخل سعراً صحيحاً");
+      const item = shopItems.find((x) => x.id === id);
       if (!item) return;
-      cart.push(item);
+      item.price = val;
+      saveShopItems();
+      renderShopItems();
+      showToast("تم تحديث السعر ✅");
+    }
+
+    function deleteShopItem(id) {
+      shopItems = shopItems.filter((x) => x.id !== id);
+      saveShopItems();
+      renderShopItems();
+      showToast("تم حذف المنتج");
+    }
+
+    function addToCart(id) {
+      const item = shopItems.find((x) => x.id === id);
+      if (!item) return;
+      cart.push({ id: item.id, title: item.title, price: item.price });
       updateCartBar();
       showToast("تمت إضافة: " + item.title);
     }
 
     function updateCartBar() {
       const bar = document.getElementById("cartBar");
-      if (!cart.length) {
-        bar.classList.add("hidden");
-        return;
-      }
-      const total = cart.reduce((s, i) => s + i.price, 0);
+      if (!cart.length) return bar.classList.add("hidden");
+      const total = cart.reduce((s, i) => s + Number(i.price), 0);
       document.getElementById("cartSummary").textContent = `السلة: ${cart.length} منتج`;
       document.getElementById("cartTotal").textContent = `المجموع: ${total.toLocaleString()} د.ع`;
       bar.classList.remove("hidden");
     }
 
+    document.getElementById("btnBackToShopCats").addEventListener("click", () => {
+      document.getElementById("shopDetailView").classList.add("hidden");
+      document.getElementById("shopCatsView").classList.remove("hidden");
+    });
+    document.getElementById("btnToggleAddShopItem").addEventListener("click", () => {
+      document.getElementById("addShopItemPanel").classList.toggle("hidden");
+    });
+    document.getElementById("btnCancelShopItem").addEventListener("click", () => {
+      document.getElementById("addShopItemPanel").classList.add("hidden");
+    });
+    document.getElementById("btnSaveShopItem").addEventListener("click", () => {
+      const title = document.getElementById("newShopTitle").value.trim();
+      const price = Number(document.getElementById("newShopPrice").value);
+      const desc = document.getElementById("newShopDesc").value.trim();
+      const eta = document.getElementById("newShopEta").value.trim() || "25 د";
+      if (!title || !Number.isFinite(price) || price <= 0) return showToast("أدخل اسم المنتج والسعر");
+      shopItems.unshift({ id: Date.now(), cat: currentShopCat, title, desc, price, eta });
+      saveShopItems();
+      renderShopItems();
+      document.getElementById("newShopTitle").value = "";
+      document.getElementById("newShopPrice").value = "";
+      document.getElementById("newShopDesc").value = "";
+      document.getElementById("addShopItemPanel").classList.add("hidden");
+      showToast("تمت إضافة المنتج داخل " + currentShopCat);
+    });
+
     document.getElementById("btnCheckout").addEventListener("click", () => {
       if (!cart.length) return;
-      const total = cart.reduce((s, i) => s + i.price, 0);
-      const summary = cart.map((i) => i.title).join("، ");
+      const total = cart.reduce((s, i) => s + Number(i.price), 0);
       orders.unshift({
         id: Date.now(),
         type: "طلب محل",
-        title: summary,
+        title: cart.map((i) => i.title).join("، "),
         price: total.toLocaleString() + " د.ع",
         status: "قيد التجهيز",
         time: new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" })
@@ -496,42 +658,121 @@
       cart = [];
       updateCartBar();
       saveOrders();
-      showToast("تم تثبيت طلبك بنجاح ✅");
+      showToast("تم تثبيت الطلب بنجاح ✅");
       openTab("tab-orders");
     });
 
-    function renderServices() {
-      const grid = document.getElementById("servicesGrid");
-      grid.innerHTML = LOCAL_SERVICES.map((s, idx) => `
-        <div class="card" style="margin:0; padding:12px; background:var(--card-2);">
-          <div style="font-size:1.6rem; margin-bottom:4px;">${s.ico}</div>
-          <div class="item-title">${s.title}</div>
-          <div class="item-meta">${s.desc}</div>
-          <div class="item-price" style="margin-bottom:8px;">${s.price}</div>
-          <button class="sm" onclick="bookService(${idx})" type="button">حجز فني</button>
+    // --- الخدمات المنزلية ---
+    function renderServiceCatGrid() {
+      document.getElementById("serviceCatGrid").innerHTML = SERVICE_CATS.map((c) => `
+        <button class="tile" type="button" onclick="openServiceCat('${c.id}')">
+          <span class="big">${c.labelIco || c.ico}</span>
+          <span>${c.name}</span>
+        </button>
+      `).join("");
+    }
+
+    function openServiceCat(catId) {
+      currentServiceCat = catId;
+      document.getElementById("currentServiceCatTitle").textContent = catId;
+      document.getElementById("addServiceItemHeading").textContent = "إضافة خدمة داخل قسم: " + catId;
+      document.getElementById("serviceCatsView").classList.add("hidden");
+      document.getElementById("serviceDetailView").classList.remove("hidden");
+      document.getElementById("addServiceItemPanel").classList.add("hidden");
+      renderServiceItems();
+    }
+
+    function renderServiceItems() {
+      const items = serviceItems.filter((i) => i.cat === currentServiceCat);
+      const list = document.getElementById("serviceItemsList");
+      if (!items.length) {
+        list.innerHTML = `<div class="msg">لا توجد خدمات مضافة هنا بعد. اضغط «+ إضافة خدمة هنا» بالأعلى.</div>`;
+        return;
+      }
+      list.innerHTML = items.map((item) => `
+        <div class="item-card">
+          <div class="item-info">
+            <span class="badge green">${item.cat}</span>
+            <div class="item-title">${item.title}</div>
+            <div class="item-meta">${item.desc || ""}</div>
+            <div class="price-row">
+              <span class="item-price">${Number(item.price).toLocaleString()} د.ع</span>
+              <input id="svp-${item.id}" type="number" min="0" step="500" value="${item.price}" />
+              <button class="secondary sm" style="width:auto; margin:0; padding:6px 10px;" onclick="updateServicePrice(${item.id})" type="button">تحديث السعر</button>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="gold sm" onclick="bookServiceItem(${item.id})" type="button">حجز</button>
+            <button class="danger sm" onclick="deleteServiceItem(${item.id})" type="button">حذف</button>
+          </div>
         </div>
       `).join("");
     }
 
-    function bookService(idx) {
-      const s = LOCAL_SERVICES[idx];
+    function updateServicePrice(id) {
+      const val = Number(document.getElementById("svp-" + id)?.value);
+      if (!Number.isFinite(val) || val <= 0) return showToast("أدخل سعراً صحيحاً");
+      const item = serviceItems.find((x) => x.id === id);
+      if (!item) return;
+      item.price = val;
+      saveServiceItems();
+      renderServiceItems();
+      showToast("تم تحديث السعر ✅");
+    }
+
+    function deleteServiceItem(id) {
+      serviceItems = serviceItems.filter((x) => x.id !== id);
+      saveServiceItems();
+      renderServiceItems();
+      showToast("تم حذف الخدمة");
+    }
+
+    function bookServiceItem(id) {
+      const item = serviceItems.find((x) => x.id === id);
+      if (!item) return;
       orders.unshift({
         id: Date.now(),
-        type: "خدمة محلية",
-        title: s.title + " - " + s.desc,
-        price: s.price,
+        type: "خدمة: " + item.cat,
+        title: item.title,
+        price: Number(item.price).toLocaleString() + " د.ع",
         status: "بانتظار تأكيد الفني",
         time: new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" })
       });
       saveOrders();
-      showToast("تم إرسال طلب: " + s.title);
+      showToast("تم حجز الخدمة ✅");
       openTab("tab-orders");
     }
 
+    document.getElementById("btnBackToServiceCats").addEventListener("click", () => {
+      document.getElementById("serviceDetailView").classList.add("hidden");
+      document.getElementById("serviceCatsView").classList.remove("hidden");
+    });
+    document.getElementById("btnToggleAddServiceItem").addEventListener("click", () => {
+      document.getElementById("addServiceItemPanel").classList.toggle("hidden");
+    });
+    document.getElementById("btnCancelServiceItem").addEventListener("click", () => {
+      document.getElementById("addServiceItemPanel").classList.add("hidden");
+    });
+    document.getElementById("btnSaveServiceItem").addEventListener("click", () => {
+      const title = document.getElementById("newServiceTitle").value.trim();
+      const price = Number(document.getElementById("newServicePrice").value);
+      const desc = document.getElementById("newServiceDesc").value.trim();
+      if (!title || !Number.isFinite(price) || price <= 0) return showToast("أدخل اسم الخدمة والسعر");
+      serviceItems.unshift({ id: Date.now(), cat: currentServiceCat, title, desc, price });
+      saveServiceItems();
+      renderServiceItems();
+      document.getElementById("newServiceTitle").value = "";
+      document.getElementById("newServicePrice").value = "";
+      document.getElementById("newServiceDesc").value = "";
+      document.getElementById("addServiceItemPanel").classList.add("hidden");
+      showToast("تمت إضافة الخدمة داخل " + currentServiceCat);
+    });
+
+    // --- الطلبات والتكسي ---
     function renderOrders() {
       const list = document.getElementById("ordersList");
       if (!orders.length) {
-        list.innerHTML = `<div class="msg">لا توجد طلبات حالياً. ابدأ بالطلب من المحلات أو التكسي أو الخدمات المحلية.</div>`;
+        list.innerHTML = `<div class="msg">لا توجد طلبات حالياً.</div>`;
         return;
       }
       list.innerHTML = orders.map((o) => `
@@ -564,10 +805,7 @@
       const to = document.getElementById("taxiTo").value.trim();
       const [carType, estPrice] = document.getElementById("taxiType").value.split("|");
       const note = document.getElementById("taxiNote").value.trim();
-      if (!from || !to) {
-        showToast("أدخل نقطة الانطلاق والوجهة أولاً");
-        return;
-      }
+      if (!from || !to) return showToast("أدخل نقطة الانطلاق والوجهة أولاً");
       orders.unshift({
         id: Date.now(),
         type: "تكسي (" + carType + ")",
@@ -584,36 +822,19 @@
       openTab("tab-orders");
     });
 
-    // أحداث الأقسام والبحث
-    document.querySelectorAll("#catGrid .cat-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#catGrid .cat-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        renderShops();
-      });
-    });
-    document.getElementById("shopSearch").addEventListener("input", renderShops);
-
+    // --- Supabase Auth ---
     async function checkConnection() {
       if (!window.supabase || typeof window.supabase.createClient !== "function") {
-        setConnected(false, "فشل تحميل مكتبة Supabase من CDN. تأكد من الإنترنت أو جرّب متصفح آخر.");
+        setConnected(false, "فشل تحميل مكتبة Supabase من CDN.");
         return;
       }
       try {
         sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        sb.auth.onAuthStateChange((_event, session) => {
-          updateUserUI(session?.user || null);
-        });
-
+        sb.auth.onAuthStateChange((_event, session) => updateUserUI(session?.user || null));
         const { data, error } = await sb.auth.getSession();
-        if (error) {
-          setConnected(false, "خطأ في جلسة Supabase: " + error.message);
-          return;
-        }
+        if (error) return setConnected(false, "خطأ في جلسة Supabase: " + error.message);
         updateUserUI(data?.session?.user || null);
-        setConnected(true, "تم الاتصال بـ Supabase بنجاح. يمكنك الآن إنشاء حساب أو تسجيل الدخول.");
+        setConnected(true, "تم الاتصال بـ Supabase بنجاح.");
       } catch (err) {
         setConnected(false, "تعذر الاتصال بـ Supabase: " + (err?.message || err));
       }
@@ -624,20 +845,10 @@
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
       const role = document.getElementById("role").value;
-      if (!email || password.length < 6) {
-        setConnected(false, "أدخل بريد إلكتروني صحيح وكلمة مرور 6 أحرف أو أكثر.");
-        return;
-      }
+      if (!email || password.length < 6) return setConnected(false, "أدخل بريد صحيح وكلمة مرور 6 أحرف أو أكثر.");
       box.textContent = "جاري إنشاء الحساب...";
-      const { data, error } = await sb.auth.signUp({
-        email,
-        password,
-        options: { data: { role } }
-      });
-      if (error) {
-        setConnected(false, "فشل إنشاء الحساب: " + error.message);
-        return;
-      }
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { role } } });
+      if (error) return setConnected(false, "فشل إنشاء الحساب: " + error.message);
       updateUserUI(data.user);
       setConnected(true, "تم إنشاء الحساب بنجاح.");
     });
@@ -646,18 +857,12 @@
       if (!sb) return checkConnection();
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
-      if (!email || !password) {
-        setConnected(false, "أدخل البريد الإلكتروني وكلمة المرور.");
-        return;
-      }
+      if (!email || !password) return setConnected(false, "أدخل البريد الإلكتروني وكلمة المرور.");
       box.textContent = "جاري تسجيل الدخول...";
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        setConnected(false, "فشل تسجيل الدخول: " + error.message);
-        return;
-      }
+      if (error) return setConnected(false, "فشل تسجيل الدخول: " + error.message);
       updateUserUI(data.user);
-      setConnected(true, "تم تسجيل الدخول بنجاح: " + data.user.email);
+      setConnected(true, "تم تسجيل الدخول بنجاح.");
     });
 
     btnSignOut.addEventListener("click", async () => {
@@ -668,13 +873,12 @@
     });
 
     document.getElementById("btnCheck").addEventListener("click", checkConnection);
-
     document.querySelectorAll(".top-nav button").forEach((btn) => {
       btn.addEventListener("click", () => openTab(btn.dataset.tab));
     });
 
-    renderShops();
-    renderServices();
+    renderShopCatGrid();
+    renderServiceCatGrid();
     renderOrders();
     checkConnection();
   </script>
