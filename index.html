@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أبو عواني - السوق الموحّد والخدمات</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/jpeg" href="icon.jpg">
+<link rel="apple-touch-icon" href="icon.jpg">
+<meta name="theme-color" content="#05140e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
@@ -17,6 +24,8 @@ body{margin:0;background:var(--bg);color:var(--text);padding-bottom:86px}
 .brand-box{display:flex;align-items:center;gap:10px}
 .brand-box .ttl{color:var(--gold);font-weight:900;font-size:1.15rem;line-height:1.1}
 .brand-box .sub{color:var(--muted);font-size:.72rem}
+.app-icon-hdr{width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid rgba(244,196,48,.55);flex-shrink:0}
+.app-icon-splash{width:92px;height:92px;border-radius:22px;object-fit:cover;border:2px solid rgba(244,196,48,.75);box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .pill-status{font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;background:#7f1d1d}
 .pill-status.ok{background:#15803d}
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#071912;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px 10px}
@@ -193,6 +202,7 @@ button.sm{padding:7px 10px;font-size:.78rem;width:auto}
         <button class="dark sm" onclick="go('cats')">✎ إدارة منتجاتي</button>
       </div>
     </div>
+    <button id="installAppBtn" class="gold hidden" style="width:100%;margin-bottom:8px">📲 تثبيت تطبيق أبو عواني</button>
     <button class="list-btn" onclick="go('cart')"><span>📦 طلباتي</span><span>‹</span></button>
     <button class="list-btn" onclick="go('addresses')"><span>📍 عناويني</span><span>‹</span></button>
     <button class="list-btn" onclick="go('notifs')"><span>🔔 الإشعارات <span id="notifCountPill" class="badge-red hidden" style="margin-right:6px">0</span></span><span>‹</span></button>
@@ -241,6 +251,7 @@ button.sm{padding:7px 10px;font-size:.78rem;width:auto}
 const SUPABASE_URL="https://mipmemqnmiosvmbxnxhv.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_hQ1AApLArcK6Y8aKcCwP-w_Vc3HRV_Q";
 const AUTH_REDIRECT_URL="https://mmuntazar838-creator.github.io/abo-awani/";
+const APP_ICON_URL="icon.jpg";
 const $=id=>document.getElementById(id);
 
 const SVG_ICONS={
@@ -260,15 +271,15 @@ const SVG_ICONS={
 };
 const CATEGORIES=[["الأزياء والإكسسوارات","dress"],["المنزل والمطبخ","cook"],["الإلكترونيات","phone"],["الأجهزة المنزلية","washer"],["السيارات","car"],["الأطفال والألعاب","bear"],["الصحة والجمال","beauty"],["المطاعم والأسواق","food"],["الخدمات والصيانة","tools"],["السواق والتوصيل","taxi"],["الغاز","gas"],["الماء","water"]];
 
-let sb=null,currentUser=null,currentCat="",sortMode="popular",imageData="";
+let sb=null,currentUser=null,currentCat="",sortMode="popular",imageData="",deferredPrompt=null;
 let products=JSON.parse(localStorage.getItem("sb_products_cache")||"[]");
 let cart=JSON.parse(localStorage.getItem("gini_style_cart")||"[]");
 let orders=JSON.parse(localStorage.getItem("gini_style_orders")||"[]");
 let addresses=JSON.parse(localStorage.getItem("abo_awani_addresses")||"[]");
 let notifs=JSON.parse(localStorage.getItem("abo_awani_notifs")||"[]");
 
-$("hdrLogo").innerHTML=SVG_ICONS.cart;
-$("splashLogo").innerHTML=`<svg width="86" height="86" viewBox="0 0 64 64"><path fill="#f4c430" d="M6 12h10l5 28h29l7-21H19"/><rect x="18" y="8" width="32" height="6" rx="2" fill="#eab308"/><circle cx="26" cy="50" r="5" fill="#f4c430"/><circle cx="46" cy="50" r="5" fill="#f4c430"/></svg>`;
+$("hdrLogo").innerHTML=`<img src="${APP_ICON_URL}" alt="أبو عواني" class="app-icon-hdr" onerror="this.outerHTML=SVG_ICONS.cart">`;
+$("splashLogo").innerHTML=`<img src="${APP_ICON_URL}" alt="أبو عواني" class="app-icon-splash" onerror="this.outerHTML=SVG_ICONS.cart">`;
 
 function isGmail(email){return /^[^@\s]+@gmail\.com$/i.test((email||"").trim())}
 function toast(t){$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.add("hidden"),2200)}
@@ -486,6 +497,25 @@ $("verifyOtp").onclick=async()=>{
 $("signout").onclick=async()=>{if(sb)await sb.auth.signOut();await userUI(null);conn(true,"تم تسجيل الخروج.")};
 $("check").onclick=checkConnection;
 document.querySelectorAll(".bnav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+
+window.addEventListener("beforeinstallprompt",(e)=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  $("installAppBtn").classList.remove("hidden");
+});
+
+$("installAppBtn").onclick=async()=>{
+  if(!deferredPrompt)return toast("افتح من Chrome ← ⋮ ← تثبيت التطبيق");
+  deferredPrompt.prompt();
+  const {outcome}=await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  $("installAppBtn").classList.add("hidden");
+  if(outcome==="accepted")toast("تم تثبيت التطبيق");
+};
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
 
 renderCats();save();checkConnection();
 </script>
