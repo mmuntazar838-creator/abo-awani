@@ -1,0 +1,17 @@
+{
+  "name": "أبو عواني - السوق الموحّد والخدمات",
+  "short_name": "أبو عواني",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05140e",
+  "theme_color": "#05140e",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
