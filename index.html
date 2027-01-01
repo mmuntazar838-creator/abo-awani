@@ -240,6 +240,7 @@ button.sm{padding:7px 10px;font-size:.78rem;width:auto}
 <script>
 const SUPABASE_URL="https://mipmemqnmiosvmbxnxhv.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_hQ1AApLArcK6Y8aKcCwP-w_Vc3HRV_Q";
+const AUTH_REDIRECT_URL="https://mmuntazar838-creator.github.io/abo-awani/";
 const $=id=>document.getElementById(id);
 
 const SVG_ICONS={
@@ -461,7 +462,10 @@ $("sendOtp").onclick=async()=>{
   if(!sb)await checkConnection();
   const e=$("email").value.trim().toLowerCase();
   if(!isGmail(e))return conn(false,"يرجى إدخال بريد Gmail رسمي (@gmail.com) فقط.");
-  const {error}=await sb.auth.signInWithOtp({email:e});
+  const {error}=await sb.auth.signInWithOtp({
+    email:e,
+    options:{emailRedirectTo:AUTH_REDIRECT_URL}
+  });
   if(error)return conn(false,error.message);
   $("otpBox").classList.remove("hidden");
   conn(true,"تم إرسال رمز التحقق إلى "+e+". افحص صندوق الوارد أو الرسائل غير المرغوب فيها.");
