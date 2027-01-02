@@ -43,6 +43,9 @@ button.gold{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#
 button.dark{background:#1b362a;color:var(--text)}
 button.red{background:var(--red)}
 button.sm{padding:7px 10px;font-size:.78rem;width:auto}
+.tabs-auth{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tab-auth{background:#091c14;color:var(--muted);border:1px solid var(--line)}
+.tab-auth.active{background:var(--gold);color:#0d1912;border-color:var(--gold)}
 .splash{border-radius:22px;overflow:hidden;border:1px solid rgba(244,196,48,.4);background:radial-gradient(circle at 50% 25%,rgba(244,196,48,.18),transparent 55%),linear-gradient(180deg,#083524 0%,#0b2519 52%,#7a5a12 84%,#071b12 100%);padding:26px 16px;text-align:center;margin-bottom:14px}
 .splash h1{margin:8px 0 4px;color:var(--gold);font-size:2rem;font-weight:900}
 .splash .tag{color:var(--gold);font-size:1rem;font-weight:700}
@@ -109,19 +112,30 @@ button.sm{padding:7px 10px;font-size:.78rem;width:auto}
       <div id="splashLogo"></div>
       <h1>أبو عواني</h1>
       <div class="tag">السوق الموحّد والخدمات</div>
-      <div class="desc">دخول رسمي برمز تحقق يرسل إلى حسابك Gmail</div>
+      <div class="desc">سجّل دخولك بكلمة المرور أو أنشئ حساباً جديداً</div>
     </div>
-    <label>البريد الإلكتروني الرسمي (Gmail فقط)</label>
+
+    <div class="tabs-auth">
+      <button id="modeLogin" class="tab-auth active" type="button">تسجيل الدخول</button>
+      <button id="modeSignup" class="tab-auth" type="button">إنشاء حساب جديد</button>
+    </div>
+
+    <div id="nameWrap" class="hidden">
+      <label>الاسم الكامل</label>
+      <input id="fullName" type="text" placeholder="مثال: منتظر علي">
+    </div>
+
+    <label>البريد الإلكتروني (Gmail)</label>
     <input id="email" type="email" placeholder="example@gmail.com">
-    <div class="row">
-      <button class="gold" id="sendOtp">إرسال رمز التحقق</button>
+
+    <label>كلمة المرور (6 أحرف أو أرقام على الأقل)</label>
+    <input id="password" type="password" placeholder="أدخل كلمة المرور">
+
+    <div class="row" style="margin-top:10px">
+      <button class="gold" id="authSubmitBtn">تسجيل الدخول</button>
       <button class="dark" id="check">فحص الاتصال</button>
     </div>
-    <div id="otpBox" class="hidden">
-      <label>رمز التحقق (OTP)</label>
-      <input id="otpCode" type="text" inputmode="numeric" placeholder="أدخل الرمز المرسل إلى بريدك">
-      <button id="verifyOtp" style="width:100%;margin-top:8px">تأكيد الدخول</button>
-    </div>
+
     <div id="statusBox" class="msg">جاري فحص الاتصال...</div>
   </section>
 
@@ -197,7 +211,7 @@ button.sm{padding:7px 10px;font-size:.78rem;width:auto}
     <div class="prof-box">
       <div class="avatar">👤</div>
       <div style="flex:1">
-        <div style="font-weight:900">مستخدم مميز 👑</div>
+        <div id="accName" style="font-weight:900">مستخدم مميز 👑</div>
         <div id="accEmail" style="font-size:.8rem;color:var(--muted)">example@gmail.com</div>
         <button class="dark sm" onclick="go('cats')">✎ إدارة منتجاتي</button>
       </div>
@@ -272,28 +286,37 @@ const SVG_ICONS={
 const CATEGORIES=[["الأزياء والإكسسوارات","dress"],["المنزل والمطبخ","cook"],["الإلكترونيات","phone"],["الأجهزة المنزلية","washer"],["السيارات","car"],["الأطفال والألعاب","bear"],["الصحة والجمال","beauty"],["المطاعم والأسواق","food"],["الخدمات والصيانة","tools"],["السواق والتوصيل","taxi"],["الغاز","gas"],["الماء","water"]];
 
 let sb=null,currentUser=null,currentCat="",sortMode="popular",imageData="",deferredPrompt=null;
+let authMode="login";
 let products=JSON.parse(localStorage.getItem("sb_products_cache")||"[]");
-let cart=JSON.parse(localStorage.getItem("gini_style_cart")||"[]");
-let orders=JSON.parse(localStorage.getItem("gini_style_orders")||"[]");
-let addresses=JSON.parse(localStorage.getItem("abo_awani_addresses")||"[]");
-let notifs=JSON.parse(localStorage.getItem("abo_awani_notifs")||"[]");
+let cart=[],orders=[],addresses=[],notifs=[];
 
 $("hdrLogo").innerHTML=`<img src="${APP_ICON_URL}" alt="أبو عواني" class="app-icon-hdr" onerror="this.outerHTML=SVG_ICONS.cart">`;
 $("splashLogo").innerHTML=`<img src="${APP_ICON_URL}" alt="أبو عواني" class="app-icon-splash" onerror="this.outerHTML=SVG_ICONS.cart">`;
 
 function isGmail(email){return /^[^@\s]+@gmail\.com$/i.test((email||"").trim())}
 function toast(t){$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.add("hidden"),2200)}
-function addNotif(text){notifs.unshift({text,date:new Date().toLocaleString("ar-IQ")});save()}
+function uidKey(base,userId=currentUser?.id){return `${base}_${userId||"guest"}`}
+
+function loadUserData(userId){
+  cart=JSON.parse(localStorage.getItem(uidKey("gini_style_cart",userId))||"[]");
+  orders=JSON.parse(localStorage.getItem(uidKey("gini_style_orders",userId))||"[]");
+  addresses=JSON.parse(localStorage.getItem(uidKey("abo_awani_addresses",userId))||"[]");
+  notifs=JSON.parse(localStorage.getItem(uidKey("abo_awani_notifs",userId))||"[]");
+}
 function save(){
   localStorage.setItem("sb_products_cache",JSON.stringify(products));
-  localStorage.setItem("gini_style_cart",JSON.stringify(cart));
-  localStorage.setItem("gini_style_orders",JSON.stringify(orders));
-  localStorage.setItem("abo_awani_addresses",JSON.stringify(addresses));
-  localStorage.setItem("abo_awani_notifs",JSON.stringify(notifs));
+  if(currentUser){
+    localStorage.setItem(uidKey("gini_style_cart"),JSON.stringify(cart));
+    localStorage.setItem(uidKey("gini_style_orders"),JSON.stringify(orders));
+    localStorage.setItem(uidKey("abo_awani_addresses"),JSON.stringify(addresses));
+    localStorage.setItem(uidKey("abo_awani_notifs"),JSON.stringify(notifs));
+  }
   const n=cart.reduce((s,x)=>s+x.qty,0);
   $("cartBadge").textContent=n;$("cartBadge").classList.toggle("hidden",n===0);
   const np=$("notifCountPill");if(np){np.textContent=notifs.length;np.classList.toggle("hidden",notifs.length===0)}
 }
+function addNotif(text){notifs.unshift({text,date:new Date().toLocaleString("ar-IQ")});save()}
+
 function go(tab){
   document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
   $(tab).classList.remove("hidden");
@@ -329,7 +352,10 @@ async function userUI(user){
       conn(false,"يُسمح بحسابات Gmail (@gmail.com) فقط.");
       return;
     }
+    loadUserData(user.id);
+    save();
     $("auth").classList.add("hidden");$("bottomNav").classList.remove("hidden");
+    $("accName").textContent=user.user_metadata?.full_name||"مستخدم مميز 👑";
     $("accEmail").textContent=user.email;
     await syncProducts();
     const vis=document.querySelector("main section:not(.hidden)");
@@ -357,6 +383,14 @@ async function checkConnection(){
     conn(true,"تم الاتصال بـ Supabase بنجاح.");
     await userUI(data.session?.user||null);
   }catch(e){conn(false,"سبب عدم الاتصال: "+(e.message||"تعذر الاتصال"))}
+}
+
+function setAuthMode(mode){
+  authMode=mode;
+  $("modeLogin").classList.toggle("active",mode==="login");
+  $("modeSignup").classList.toggle("active",mode==="signup");
+  $("nameWrap").classList.toggle("hidden",mode==="login");
+  $("authSubmitBtn").textContent=mode==="login"?"تسجيل الدخول":"إنشاء حساب جديد";
 }
 
 function renderCats(){
@@ -469,32 +503,48 @@ $("sendSup").onclick=()=>{const s=$("supSubj").value.trim(),m=$("supMsg").value.
 $("search").oninput=e=>renderFeatured(e.target.value);
 $("checkout").onclick=()=>{if(!cart.length)return toast("السلة فارغة");const total=cart.reduce((s,x)=>s+x.price*x.qty,0);const summary=cart.map(x=>`${x.title} × ${x.qty}`).join("، ");orders.unshift({date:new Date().toLocaleString("ar-IQ"),summary,total});cart=[];addNotif(`تم تأكيد طلبك (${total.toLocaleString("en-US")} د.ع)`);renderCart();toast("تم تأكيد الطلب")};
 
-$("sendOtp").onclick=async()=>{
+$("modeLogin").onclick=()=>setAuthMode("login");
+$("modeSignup").onclick=()=>setAuthMode("signup");
+
+$("authSubmitBtn").onclick=async()=>{
   if(!sb)await checkConnection();
   const e=$("email").value.trim().toLowerCase();
+  const password=$("password").value;
+  const full_name=$("fullName").value.trim();
+
   if(!isGmail(e))return conn(false,"يرجى إدخال بريد Gmail رسمي (@gmail.com) فقط.");
-  const {error}=await sb.auth.signInWithOtp({
-    email:e,
-    options:{emailRedirectTo:AUTH_REDIRECT_URL}
-  });
-  if(error)return conn(false,error.message);
-  $("otpBox").classList.remove("hidden");
-  conn(true,"تم إرسال رمز التحقق إلى "+e+". افحص صندوق الوارد أو الرسائل غير المرغوب فيها.");
+  if(!password||password.length<6)return conn(false,"كلمة المرور يجب أن تكون 6 أحرف أو أرقام على الأقل.");
+
+  if(authMode==="signup"){
+    if(!full_name)return conn(false,"أدخل اسمك الكامل لإنشاء الحساب.");
+    const {data,error}=await sb.auth.signUp({
+      email:e,
+      password,
+      options:{
+        emailRedirectTo:AUTH_REDIRECT_URL,
+        data:{full_name}
+      }
+    });
+    if(error)return conn(false,error.message);
+    if(data.session?.user){
+      await userUI(data.session.user);
+      conn(true,"تم إنشاء الحساب وتسجيل الدخول بنجاح.");
+    }else{
+      conn(true,"تم إنشاء الحساب! تم إرسال رسالة تأكيد إلى "+e+" مرة واحدة فقط. اضغط الرابط ثم ارجع وسجّل دخولك بكلمة المرور.");
+    }
+  }else{
+    const {data,error}=await sb.auth.signInWithPassword({email:e,password});
+    if(error)return conn(false,"خطأ في البريد أو كلمة المرور: "+error.message);
+    await userUI(data.user);
+    conn(true,"تم تسجيل الدخول بنجاح.");
+  }
 };
 
-$("verifyOtp").onclick=async()=>{
-  if(!sb)await checkConnection();
-  const e=$("email").value.trim().toLowerCase();
-  const token=$("otpCode").value.trim();
-  if(!isGmail(e))return conn(false,"يرجى إدخال بريد Gmail رسمي (@gmail.com) فقط.");
-  if(!token)return conn(false,"أدخل رمز التحقق المرسل إلى بريدك.");
-  const {data,error}=await sb.auth.verifyOtp({email:e,token,type:"email"});
-  if(error)return conn(false,error.message);
-  await userUI(data.user);
-  conn(true,"تم التحقق وتسجيل الدخول بنجاح.");
+$("signout").onclick=async()=>{
+  if(sb)await sb.auth.signOut();
+  await userUI(null);
+  conn(true,"تم تسجيل الخروج.");
 };
-
-$("signout").onclick=async()=>{if(sb)await sb.auth.signOut();await userUI(null);conn(true,"تم تسجيل الخروج.")};
 $("check").onclick=checkConnection;
 document.querySelectorAll(".bnav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 
@@ -517,7 +567,7 @@ if("serviceWorker" in navigator){
   window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
 
-renderCats();save();checkConnection();
+renderCats();setAuthMode("login");checkConnection();
 </script>
 </body>
 </html>
